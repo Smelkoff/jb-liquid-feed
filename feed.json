@@ -1,0 +1,65 @@
+{
+  "updatedAt": "2026-12-07T15:01:26.528Z",
+  "posts": [
+    {
+      "id": "gh_ouncebrew/kaiHEN_465097715",
+      "tag": "Switch 2",
+      "source": "Switch 2: kaiHEN",
+      "title": "kaiHEN 20261201.1",
+      "image": "https://opengraph.githubassets.com/1/ouncebrew/kaiHEN",
+      "url": "https://github.com/ouncebrew/kaihen/releases/tag/20261201.1",
+      "date": "2026-12-01T17:00:39Z",
+      "textRu": "📢 **kaiHEN v20261201.1**: теперь доступен через henGetFilesystemProcess (libkaihen), патчи FS без обновления прошивки (`ro:dmnt`). Важно перезагрузить консоль после предыдущего запуска kaiHEN — багфиксы ещё ведутся. 🛠️#взлом #прошивка #homebrew [240симв.]"
+    },
+    {
+      "id": "gh_ouncebrew/kaiHEN_464491471",
+      "tag": "Switch 2",
+      "source": "Switch 2: kaiHEN",
+      "title": "kaiHEN 20261201",
+      "image": "https://opengraph.githubassets.com/1/ouncebrew/kaiHEN",
+      "url": "https://github.com/ouncebrew/kaihen/releases/tag/20261201",
+      "date": "2026-12-01T08:48:26Z",
+      "textRu": "🔥 Новость дня: **kaiHEN v20261201** — прошивка для Nintendo Switch с настройками для модификаций (Settings), расширенными опциями для RO-модов и поддержкой плагиностроения.  \n✅ Настройки теперь хранятся в `sdmc:/kaihen/config/kaihen.ini`, читаются при старте HEN.  \n✅ Включайте/выключайте моды через новый параметр `[layeredfs]`.  \n✅ Меняйте клавишу открытия hbmenu (`override_key`).  \n✅ Игры SplitROM поддерживаются на картах FAT32. #NintendoSwitch #kaiHEN"
+    },
+    {
+      "id": "gh_ouncebrew/kaiHEN_461745335",
+      "tag": "Switch 2",
+      "source": "Switch 2: kaiHEN",
+      "title": "kaiHEN 20261128.1",
+      "image": "https://opengraph.githubassets.com/1/ouncebrew/kaiHEN",
+      "url": "https://github.com/ouncebrew/kaihen/releases/tag/20261128.1",
+      "date": "2026-11-28T17:51:38Z",
+      "textRu": "🔥 🎮 kaiHEN v20261128.1 ✨  \n✅ Исправлено зависание игр Switch 1 при удержании кнопки R  \n📦 LayeredFS поддерживает моды Switch 1, папка — `/kaihen/contents/ID/`  \n⚠️ Версия сырая, возможны баги и риск полного брика консоли!  \n💭 Проблема с файлами: имена с символами кириллицы/иероглифами/эмоциями пропадают в списках файлов, но работают корректно 🚫"
+    },
+    {
+      "id": "gh_LightningMods/etaHEN_272764806",
+      "tag": "PS5",
+      "source": "PS5: etaHEN",
+      "title": "etaHEN Update 2.5B",
+      "image": "https://opengraph.githubassets.com/1/LightningMods/etaHEN",
+      "url": "https://github.com/etaHEN/etaHEN/releases/tag/2.5B",
+      "date": "2025-12-25T05:31:40Z",
+      "textRu": "🔥 `etaHEN 2.5B` обновился:  \n✔️ Выбор репозитория для патчей (`etaHEN/GoldHEN`)  \n✔️ Возобновление игры после закрытия (Unpause)  \n✔️ Меньше уведомлений + новые иконки  \n✔️ Настройка температуры кулера вручную  \n✔️ Дамп игр/приложений (+PS5 1.08 от @EchoStretch)  \n✔️ Обновления WebMAN, поддержка SSD-M.2  \n✔️ Экспериментальная вкладка FPS PS4 🚀 #etaHEN #взлом #прошивка2_5B"
+    },
+    {
+      "id": "gh_LightningMods/etaHEN_266565184",
+      "tag": "PS5",
+      "source": "PS5: etaHEN",
+      "title": "etaHEN Update 2.4B",
+      "image": "https://opengraph.githubassets.com/1/LightningMods/etaHEN",
+      "url": "https://github.com/etaHEN/etaHEN/releases/tag/2.4B",
+      "date": "2025-12-02T00:55:39Z",
+      "textRu": "#etaHENUpdate 2.4B  \n🎮 Обновление прошивки до 8.40–10.01, поддержка последней версии Payload SDK 2.4B. ⚙️  \n🔥 Добавлен режим отображения GPU/CPU температуры, IP и др., меню Kstuff, установщик пакетов из внутреннего хранилища 📜  \n🛠 Исправлены баги и улучшена работа чит-кодов 🎯 #PS5 #etaHEN"
+    },
+    {
+      "id": "gh_LightningMods/etaHEN_244952817",
+      "tag": "PS5",
+      "source": "PS5: etaHEN",
+      "title": "etaHEN Update 2.3B",
+      "image": "https://opengraph.githubassets.com/1/LightningMods/etaHEN",
+      "url": "https://github.com/etaHEN/etaHEN/releases/tag/2.3B",
+      "date": "2025-09-05T01:28:23Z",
+      "textRu": "#etaHEN_2.3B  \nДобавлены опции отображения ID игр на домашнем экране (retail), просмотр чит-кодов до запуска игры, отключение кастомных опций, автоизвлечение дисков после старта, поддержка ELF-плагинов с автостартом, обновленный `kstuff` с поддержкой DLC FPkg. #взломконсолей #прошивка23B"
+    }
+  ]
+}
