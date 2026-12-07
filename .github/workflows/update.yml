@@ -18,6 +18,13 @@ jobs:
           node-version: '20'
       - name: Fetch and translate
         env:
+              - name: Fetch and translate
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GIGACHAT_AUTH_KEY: ${{ secrets.GIGACHAT_AUTH_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          APP_URL: ${{ secrets.APP_URL }}
+        run: node update_feed.js
           GIGACHAT_AUTH_KEY: ${{ secrets.GIGACHAT_AUTH_KEY }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: node update_feed.js
