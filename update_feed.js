@@ -2,31 +2,25 @@ const fs = require('fs');
 
 process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
 
-const proto = String.fromCharCode(104, 116, 116, 112, 115, 58, 47, 47);
-const URL_GH = proto + 'api.' + 'github' + '.com/repos/';
-const URL_IMG = proto + 'opengraph.' + 'githubassets' + '.com/1/';
-const URL_RSS = proto + 'wololo' + '.net/feed/';
-const URL_NTFY = proto + 'ntfy' + '.sh/';
-const URL_AUTH = proto + 'ngw.devices.' + 'sberbank' + '.ru:9443/api/v2/oauth';
-const URL_CHAT = proto + 'gigachat.devices.' + 'sberbank' + '.ru/api/v1/chat/completions';
+const URL_GH = 'https://api.github.com/repos/';
+const URL_RSS = 'https://wololo.net/feed/';
+const URL_NTFY = 'https://ntfy.sh/';
+const URL_AUTH = 'https://ngw.devices.sberbank.ru:9443/api/v2/oauth';
+const URL_CHAT = 'https://gigachat.devices.sberbank.ru/api/v1/chat/completions';
 
 const SOURCES = [
-  { name: 'Switch 2: kaiHEN', tag: 'Switch 2', type: 'github', repo: 'ouncebrew/kaiHEN', img: URL_IMG + 'ouncebrew/kaiHEN' },
-  { name: 'PS5: etaHEN', tag: 'PS5', type: 'github', repo: 'LightningMods/etaHEN', img: URL_IMG + 'LightningMods/etaHEN' },
+  { name: 'Switch 2: kaiHEN', tag: 'Switch 2', type: 'github', repo: 'ouncebrew/kaiHEN', img: 'https://opengraph.githubassets.com/1/ouncebrew/kaiHEN' },
+  { name: 'PS5: etaHEN', tag: 'PS5', type: 'github', repo: 'LightningMods/etaHEN', img: 'https://opengraph.githubassets.com/1/LightningMods/etaHEN' },
   { name: 'Wololo Scene', tag: 'PS5', type: 'rss', url: URL_RSS }
 ];
 
 async function run() {
   let feed = { updatedAt: null, posts: [] };
   if (fs.existsSync('feed.json')) {
-    try {
-      feed = JSON.parse(fs.readFileSync('feed.json', 'utf8'));
-    } catch (e) {
-      console.log('Создаем чистый feed.json...');
-    }
+    feed = JSON.parse(fs.readFileSync('feed.json', 'utf8'));
   }
 
-  const seenIds = new Set((feed.posts || []).map(p => p.id));
+  const seenIds = new Set(feed.posts.map(p => p.id));
   const freshItems = [];
 
   for (const src of SOURCES) {
@@ -35,7 +29,6 @@ async function run() {
         const res = await fetch(URL_GH + src.repo + '/releases?per_page=3', {
           headers: { 'User-Agent': 'JB-Liquid-Feed' }
         });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
         const releases = await res.json();
         if (Array.isArray(releases)) {
           for (const rel of releases) {
@@ -89,20 +82,19 @@ async function run() {
   }
 
   if (process.env.NTFY_TOPIC) {
-    const pushRes = await fetch(URL_NTFY + process.env.NTFY_TOPIC.trim(), {
+    await fetch(URL_NTFY + process.env.NTFY_TOPIC, {
       method: 'POST',
       headers: {
-        'Title': 'JB Update (' + freshItems.length + ')',
+        'Title': `${freshItems[0].source} (${freshItems.length})`,
         'Click': freshItems[0].url,
         'Tags': 'video_game'
       },
-      body: freshItems[0].source + ':\n' + freshItems[0].textRu
+      body: freshItems[0].textRu
     });
-    console.log('Статус ntfy:', pushRes.status);
   }
 
   feed.updatedAt = new Date().toISOString();
-  feed.posts = [...freshItems, ...(feed.posts || [])].slice(0, 50);
+  feed.posts = [...freshItems, ...feed.posts].slice(0, 50);
   fs.writeFileSync('feed.json', JSON.stringify(feed, null, 2));
   console.log('Добавлено постов:', freshItems.length);
 }
@@ -121,7 +113,7 @@ async function translateToTweet(item, authKey) {
     });
     const { access_token } = await tokenRes.json();
 
-    const prompt = 'Напиши короткий пост для новостной ленты в стиле Twitter (до 240 символов) на русском языке по этому релизу взлома консолей. Укажи версию прошивки и суть изменения без воды и хэштегов:\n\nЗаголовок: ' + item.title + '\nОписание: ' + item.raw;
+    const prompt = `Напиши короткий пост для новостной ленты в стиле Twitter (до 240 символов) на русском языке по этому релизу взлома консолей. Укажи версию прошивки и суть изменения без воды и хэштегов:\n\nЗаголовок: ${item.title}\nОписание: ${item.raw}`;
 
     const chatRes = await fetch(URL_CHAT, {
       method: 'POST',
