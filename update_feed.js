@@ -6,7 +6,7 @@ const proto = String.fromCharCode(104, 116, 116, 112, 115, 58, 47, 47);
 const URL_GH = proto + 'api.' + 'github' + '.com/repos/';
 const URL_IMG = proto + 'opengraph.' + 'githubassets' + '.com/1/';
 const URL_RSS = proto + 'wololo' + '.net/feed/';
-const URL_NTFY = proto + 'ntfy' + '.sh';
+const URL_TG = proto + 'api.' + 'telegram' + '.org/bot';
 const URL_AUTH = proto + 'ngw.devices.' + 'sberbank' + '.ru:9443/api/v2/oauth';
 const URL_CHAT = proto + 'gigachat.devices.' + 'sberbank' + '.ru/api/v1/chat/completions';
 
@@ -105,35 +105,38 @@ async function run() {
     delete item.raw;
   }
 
-  if (process.env.NTFY_TOPIC) {
-    const cleanTopic = process.env.NTFY_TOPIC.trim().replace(/^https?:\/\/[^/]+\//i, '').replace(/^\/+|\/+$/g, '');
+  if (process.env.TG_BOT_TOKEN && process.env.TG_CHAT_ID) {
+    const token = process.env.TG_BOT_TOKEN.trim();
+    const chatId = process.env.TG_CHAT_ID.trim();
     const appBase = (process.env.APP_URL || '').trim().replace(/\/+$/, '');
     const feedLink = appBase
       ? appBase + '/#post-' + encodeURIComponent(freshItems[0].id)
       : freshItems[0].url;
 
-    const actions = appBase
-      ? [
-          { action: 'view', label: 'Открыть в ленте', url: feedLink },
-          { action: 'view', label: 'Оригинал', url: freshItems[0].url }
-        ]
-      : [
-          { action: 'view', label: 'Открыть новость', url: freshItems[0].url }
-        ];
+    const buttons = appBase
+      ? [[
+          { text: '📱 Открыть в ленте', url: feedLink },
+          { text: '🔗 Оригинал', url: freshItems[0].url }
+        ]]
+      : [[
+          { text: '🔗 Открыть новость', url: freshItems[0].url }
+        ]];
 
-    const pushRes = await fetch(URL_NTFY, {
+    const extraCount = freshItems.length > 1 ? `\n\n➕ И ещё обновлений: ${freshItems.length - 1}` : '';
+    const messageText = `🎮 <b>${freshItems[0].source}</b> [${freshItems[0].tag}]\n\n${freshItems[0].textRu}${extraCount}`;
+
+    const tgRes = await fetch(URL_TG + token + '/sendMessage', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        topic: cleanTopic,
-        title: 'JB Update (' + freshItems.length + ')',
-        message: freshItems[0].source + ':\n' + freshItems[0].textRu,
-        click: feedLink,
-        tags: ['video_game'],
-        actions: actions
+        chat_id: chatId,
+        text: messageText,
+        parse_mode: 'HTML',
+        disable_web_page_preview: false,
+        reply_markup: { inline_keyboard: buttons }
       })
     });
-    console.log('Статус ntfy:', pushRes.status);
+    console.log('Статус Telegram:', tgRes.status);
   }
 
   feed.updatedAt = new Date().toISOString();
