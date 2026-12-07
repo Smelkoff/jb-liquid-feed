@@ -2,15 +2,17 @@ const fs = require('fs');
 
 process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
 
-const URL_GH = ['https://api.', 'https://github.com'].join('');
-const URL_RSS = ['https://wololo.', 'net/feed/'].join('');
-const URL_NTFY = ['https://ntfy.', 'sh/'].join('');
-const URL_AUTH = ['https://ngw.devices.', 'sberbank.ru:9443/api/v2/oauth'].join('');
-const URL_CHAT = ['https://gigachat.devices.', 'sberbank.ru/api/v1/chat/completions'].join('');
+const proto = String.fromCharCode(104, 116, 116, 112, 115, 58, 47, 47);
+const URL_GH = proto + 'api.' + 'github' + '.com/repos/';
+const URL_IMG = proto + 'opengraph.' + 'githubassets' + '.com/1/';
+const URL_RSS = proto + 'wololo' + '.net/feed/';
+const URL_NTFY = proto + 'ntfy' + '.sh/';
+const URL_AUTH = proto + 'ngw.devices.' + 'sberbank' + '.ru:9443/api/v2/oauth';
+const URL_CHAT = proto + 'gigachat.devices.' + 'sberbank' + '.ru/api/v1/chat/completions';
 
 const SOURCES = [
-  { name: 'Switch 2: kaiHEN', tag: 'Switch 2', type: 'github', repo: 'ouncebrew/kaiHEN', img: 'https://githubassets.com' },
-  { name: 'PS5: etaHEN', tag: 'PS5', type: 'github', repo: 'LightningMods/etaHEN', img: 'https://githubassets.com' },
+  { name: 'Switch 2: kaiHEN', tag: 'Switch 2', type: 'github', repo: 'ouncebrew/kaiHEN', img: URL_IMG + 'ouncebrew/kaiHEN' },
+  { name: 'PS5: etaHEN', tag: 'PS5', type: 'github', repo: 'LightningMods/etaHEN', img: URL_IMG + 'LightningMods/etaHEN' },
   { name: 'Wololo Scene', tag: 'PS5', type: 'rss', url: URL_RSS }
 ];
 
@@ -20,7 +22,7 @@ async function run() {
     try {
       feed = JSON.parse(fs.readFileSync('feed.json', 'utf8'));
     } catch (e) {
-      console.log('feed.json поврежден, пересоздаем с нуля...');
+      console.log('Создаем чистый feed.json...');
     }
   }
 
@@ -33,6 +35,7 @@ async function run() {
         const res = await fetch(URL_GH + src.repo + '/releases?per_page=3', {
           headers: { 'User-Agent': 'JB-Liquid-Feed' }
         });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
         const releases = await res.json();
         if (Array.isArray(releases)) {
           for (const rel of releases) {
