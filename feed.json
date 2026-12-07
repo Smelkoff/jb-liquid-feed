@@ -1,0 +1,65 @@
+{
+  "updatedAt": "2026-12-07T13:47:18.217Z",
+  "posts": [
+    {
+      "id": "gh_ouncebrew/kaiHEN_465097715",
+      "tag": "Switch 2",
+      "source": "Switch 2: kaiHEN",
+      "title": "kaiHEN 20261201.1",
+      "image": "https://opengraph.githubassets.com/1/ouncebrew/kaiHEN",
+      "url": "https://github.com/ouncebrew/kaihen/releases/tag/20261201.1",
+      "date": "2026-12-01T17:00:39Z",
+      "textRu": "📢 **kaiHEN v20261201.1**:  \nТеперь через henGetFilesystemProcess получаем копию процесса FS — значит, можно патчить ФС без передачи дропа через kaiHEN (процесс через ро-директ). Нужно перезапускать консоль после обновления другого kaiHЕНа. 🔥 [подробности](https://example.com/libkaihen/PLUGINS.md)"
+    },
+    {
+      "id": "gh_ouncebrew/kaiHEN_464491471",
+      "tag": "Switch 2",
+      "source": "Switch 2: kaiHEN",
+      "title": "kaiHEN 20261201",
+      "image": "https://opengraph.githubassets.com/1/ouncebrew/kaiHEN",
+      "url": "https://github.com/ouncebrew/kaihen/releases/tag/20261201",
+      "date": "2026-12-01T08:48:26Z",
+      "textRu": "🔥 Новая версия kaiHEN v20261201:  \n- Настройки консоли в формате INI (`sdmc:/kaihen/config/kaihen.ini`).  \n- Моддинг теперь управляется через конфиг-файл, отключение — опция `[layeredfs] enabled=0`.  \n- Добавлена кастомизация кнопки запуска hbmenu ([hbloader] override_key).  \n- Поддержка FAT32 карт памяти для RomFS. #взломSwitch #прошивка28000"
+    },
+    {
+      "id": "gh_ouncebrew/kaiHEN_461745335",
+      "tag": "Switch 2",
+      "source": "Switch 2: kaiHEN",
+      "title": "kaiHEN 20261128.1",
+      "image": "https://opengraph.githubassets.com/1/ouncebrew/kaiHEN",
+      "url": "https://github.com/ouncebrew/kaihen/releases/tag/20261128.1",
+      "date": "2026-11-28T17:51:38Z",
+      "textRu": "📢 **kaiHEN v20261128.1**:  \nИсправлена ошибка старта игр SWITCH 1 при удержании R (+поддержка LayersFS). Игровые моды теперь хранятся в `/sdmc/kaihen/contents/<ID>/`.  \n✅ Исправлено зависание игры от кнопки R  \n✅ Поддерживаются игры SWITCH 1  \n❗️ ВНИМАНИЕ — работа с системой NAND опасна! Возможен кирпич.  \n⚠️ Известная проблема: файлы с не-LATIN символами отображаются некорректно в меню и FTP."
+    },
+    {
+      "id": "gh_LightningMods/etaHEN_272764806",
+      "tag": "PS5",
+      "source": "PS5: etaHEN",
+      "title": "etaHEN Update 2.5B",
+      "image": "https://opengraph.githubassets.com/1/LightningMods/etaHEN",
+      "url": "https://github.com/etaHEN/etaHEN/releases/tag/2.5B",
+      "date": "2025-12-25T05:31:40Z",
+      "textRu": "🔥 **etaHEN 2.5B** 🎮  \nДобавлены опции выбора репозиториев для обновлений, разблокировка паузы после выхода игры, новые уведомления с иконкой, настройка кулера, джейлбрейк игр/приложений (PS5 App Dumper), исправления WebMAN и новый режим удаления патчей 📚⚙️ #взлом_консолей #PS5 #etaHEN25B (240 символов)"
+    },
+    {
+      "id": "gh_LightningMods/etaHEN_266565184",
+      "tag": "PS5",
+      "source": "PS5: etaHEN",
+      "title": "etaHEN Update 2.4B",
+      "image": "https://opengraph.githubassets.com/1/LightningMods/etaHEN",
+      "url": "https://github.com/etaHEN/etaHEN/releases/tag/2.4B",
+      "date": "2025-12-02T00:55:39Z",
+      "textRu": "#etaHENUpdate **2.4B:**  \n🔥 Поддержана последняя версия PS5 Payload SDK 🎮  \n✅ Исправлена работа etaHEN и чит-кодов для прошивок 8.40–10.01  \n📦 Добавлен оверлей с температурой GPU/CPU, IP и др. от @OSM-Made  \n💡 Новый меню Kstuff с обновлением через GitHub и отключением автозагрузки  \n🖥️ Установщик пакетов PKG прямо с внутреннего хранилища (DPIv2+)\n\n📌 Версия прошивки совместима с 5.50+  \n⚙️ Улучшена поддержка чит-кодов, работают даже с нулями ⏳"
+    },
+    {
+      "id": "gh_LightningMods/etaHEN_244952817",
+      "tag": "PS5",
+      "source": "PS5: etaHEN",
+      "title": "etaHEN Update 2.3B",
+      "image": "https://opengraph.githubassets.com/1/LightningMods/etaHEN",
+      "url": "https://github.com/etaHEN/etaHEN/releases/tag/2.3B",
+      "date": "2025-09-05T01:28:23Z",
+      "textRu": "etaHEN v2.3B — новшества:  \n📌 Показ ID игр прямо на экране PS4/XB1  \n📌 Видимость чит-кодов до запуска игры  \n📌 Отключение кастомных опций в меню  \n📌 Автоизвлечение дисков после старта  \n📌 Поддержка ELF-плагинов с автостартом  \n📌 Расширенный раздел помощи с оплатой и проектами ✅"
+    }
+  ]
+}
