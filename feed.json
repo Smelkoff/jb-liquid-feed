@@ -1,0 +1,65 @@
+{
+  "updatedAt": "2026-12-07T14:33:03.963Z",
+  "posts": [
+    {
+      "id": "gh_ouncebrew/kaiHEN_465097715",
+      "tag": "Switch 2",
+      "source": "Switch 2: kaiHEN",
+      "title": "kaiHEN 20261201.1",
+      "image": "https://opengraph.githubassets.com/1/ouncebrew/kaiHEN",
+      "url": "https://github.com/ouncebrew/kaihen/releases/tag/20261201.1",
+      "date": "2026-12-01T17:00:39Z",
+      "textRu": "🔥 Новый релиз kaiHEN v20261201.1 — теперь доступна версия протокола HEN homebrew 14! ✨  \n⚙️ `henGetFilesystemProcess` возвращает копию процесса FS, через который плагин патчит RO dmnt без обновления kaiHEN. Требуется перезапуск после другого билда kaiHEN на старте. 🛹  \n💣 **Осторожно**: тестовая версия, возможны баги. Не применять на консолях с важными данными!"
+    },
+    {
+      "id": "gh_ouncebrew/kaiHEN_464491471",
+      "tag": "Switch 2",
+      "source": "Switch 2: kaiHEN",
+      "title": "kaiHEN 20261201",
+      "image": "https://opengraph.githubassets.com/1/ouncebrew/kaiHEN",
+      "url": "https://github.com/ouncebrew/kaihen/releases/tag/20261201",
+      "date": "2026-12-01T08:48:26Z",
+      "textRu": "🔥 `kaiHEN v20261201` — теперь настройки, моды и RO-плагины через расширения! 🎮  \n✅ Настройки в формате `.ini`, совместимые с Atmosphère (`sdmc:/kaihen/config/kaihen.ini`)  \n✅ Отключение модов: `layeredfs.enabled=0` заменяет старый файл   \n✅ Замена кнопки для открытия меню (`override_key`)  \n📸 Держи R во время запуска игры — открывай hbmenu"
+    },
+    {
+      "id": "gh_ouncebrew/kaiHEN_461745335",
+      "tag": "Switch 2",
+      "source": "Switch 2: kaiHEN",
+      "title": "kaiHEN 20261128.1",
+      "image": "https://opengraph.githubassets.com/1/ouncebrew/kaiHEN",
+      "url": "https://github.com/ouncebrew/kaihen/releases/tag/20261128.1",
+      "date": "2026-11-28T17:51:38Z",
+      "textRu": "🔥 Новость дня: вышла версия kaiHEN v20261128.1  \n✅ Исправлено зависание при старте игры на Switch с нажатой кнопкой R  \n✅ Поддерживаются моды для игр Switch 1, папка — `/kaihen/contents/<ID>`  \n⚠️ Работает тестово, возможны баги! Доступ ко всей системе + риск \"кирпича\"  \n❗ Известная проблема: файлы с неанглийскими именами не отображаются в каталогах  \n👉 Если игра не запускается, код ошибки: 234 📌#kaiHEN #SwitchMods"
+    },
+    {
+      "id": "gh_LightningMods/etaHEN_272764806",
+      "tag": "PS5",
+      "source": "PS5: etaHEN",
+      "title": "etaHEN Update 2.5B",
+      "image": "https://opengraph.githubassets.com/1/LightningMods/etaHEN",
+      "url": "https://github.com/etaHEN/etaHEN/releases/tag/2.5B",
+      "date": "2025-12-25T05:31:40Z",
+      "textRu": "🔥 etaHEN 2.5B: обновили выбор репозиториев (etaHEN/GoldHEN), добавили паузу игр после закрытия, новые уведомления, ручной контроль кулера, дамперы игр (PS5 1.08), исправления WebMAN, удаление патчей 🎮 #взлом_консолей #etaHEN #прошивка25B"
+    },
+    {
+      "id": "gh_LightningMods/etaHEN_266565184",
+      "tag": "PS5",
+      "source": "PS5: etaHEN",
+      "title": "etaHEN Update 2.4B",
+      "image": "https://opengraph.githubassets.com/1/LightningMods/etaHEN",
+      "url": "https://github.com/etaHEN/etaHEN/releases/tag/2.4B",
+      "date": "2025-12-02T00:55:39Z",
+      "textRu": "#etaHENUpdate 2.4B  \n✔️ Поддержана последняя версия PS5 Payload SDK  \n✔️ Исправлены ошибки поддержки etaHEN и чит-кодов для прошивок 8.40–10.01  \n✔️ Добавлен меню оверлея с температурой GPU/CPU, локальным IP и др.  \n✔️ Новый Kstuff-меню для загрузки обновлений и отключения автозагрузки  \n✔️ Установщик кастомных фоновых пакетов из внутренней памяти (DPIv2+)\n\nВерсия прошивки: **8.40-10.01**  \nСсылки: [etaHEN](https://example.com)"
+    },
+    {
+      "id": "gh_LightningMods/etaHEN_244952817",
+      "tag": "PS5",
+      "source": "PS5: etaHEN",
+      "title": "etaHEN Update 2.3B",
+      "image": "https://opengraph.githubassets.com/1/LightningMods/etaHEN",
+      "url": "https://github.com/etaHEN/etaHEN/releases/tag/2.3B",
+      "date": "2025-09-05T01:28:23Z",
+      "textRu": "etaHEN v2.3B: добавлены отображение ID игр на экране, опции чит-кодов прямо в меню игры, отключение кастомных опций, автоизвлечение дисков после старта, поддержка Payload ELF в меню плагинов, обновлен kstuff с поддержкой FPkg DLС 🎮🔥 #взлом_консолей #прошивка_etahen #новая_версия (240 символов)"
+    }
+  ]
+}
