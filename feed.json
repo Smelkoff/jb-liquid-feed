@@ -1,0 +1,65 @@
+{
+  "updatedAt": "2026-12-07T13:17:48.839Z",
+  "posts": [
+    {
+      "id": "gh_ouncebrew/kaiHEN_465097715",
+      "tag": "Switch 2",
+      "source": "Switch 2: kaiHEN",
+      "title": "kaiHEN 20261201.1",
+      "image": "https://opengraph.githubassets.com/1/ouncebrew/kaiHEN",
+      "url": "https://github.com/ouncebrew/kaihen/releases/tag/20261201.1",
+      "date": "2026-12-01T17:00:39Z",
+      "textRu": "📢 **kaiHEN v20261201.1**: новая версия с обновлённым `process handle` для плагинов и homebrew через протокол 14 (`henGetFilesystemProcess`) — доступ к ФС без патчей от KaiHen. Требуется перезагрузка после обновления другого KaiHen. 🛠️⚙️  \n#прошивка #homebrew #взлом #console"
+    },
+    {
+      "id": "gh_ouncebrew/kaiHEN_464491471",
+      "tag": "Switch 2",
+      "source": "Switch 2: kaiHEN",
+      "title": "kaiHEN 20261201",
+      "image": "https://opengraph.githubassets.com/1/ouncebrew/kaiHEN",
+      "url": "https://github.com/ouncebrew/kaihen/releases/tag/20261201",
+      "date": "2026-12-01T08:48:26Z",
+      "textRu": "🔥 Новость дня: **kaiHEN v20261201**  \nДобавлены настройки для модов (`config/kaihen.ini`), включение/отключение LayeredFS, кастомизация кнопки запуска hbmenu (R, ZR, L, PLUS). Модули RO теперь поддерживают расширения плагинов. 🎮⚙️ #взлом #Switch #kaiHEN"
+    },
+    {
+      "id": "gh_ouncebrew/kaiHEN_461745335",
+      "tag": "Switch 2",
+      "source": "Switch 2: kaiHEN",
+      "title": "kaiHEN 20261128.1",
+      "image": "https://opengraph.githubassets.com/1/ouncebrew/kaiHEN",
+      "url": "https://github.com/ouncebrew/kaihen/releases/tag/20261128.1",
+      "date": "2026-11-28T17:51:38Z",
+      "textRu": "🔥 kaiHEN v20261128.1:  \nИсправлен баг Switch 1 — теперь нормально запускается игра с удержанием R. Поддерживаются моды через LayeredFS (sdmc:/kaihen/). 📦  \nОсторожно: пока бета, возможны глюки. Доступ ко всей системе, включая NAND, риск bricking! ⚠️  \nНе отображаются файлы с неанглийскими именами, хотя работают нормально. Если не стартует прога, код ошибки: **234**."
+    },
+    {
+      "id": "gh_LightningMods/etaHEN_272764806",
+      "tag": "PS5",
+      "source": "PS5: etaHEN",
+      "title": "etaHEN Update 2.5B",
+      "image": "https://opengraph.githubassets.com/1/LightningMods/etaHEN",
+      "url": "https://github.com/etaHEN/etaHEN/releases/tag/2.5B",
+      "date": "2025-12-25T05:31:40Z",
+      "textRu": "#etaHENUpdate 2.5B  \nДобавлены опции выбора репозитория читов (`etaHEN/GoldHEN`), пауза игр после закрытия, уведомления с иконкой, ручной контроль кулера, возможность удаления патчей игр, экспериментальная поддержка PS4 FPS. #etaHEN #PS5 #взломконсолей ✨ (239 символов)"
+    },
+    {
+      "id": "gh_LightningMods/etaHEN_266565184",
+      "tag": "PS5",
+      "source": "PS5: etaHEN",
+      "title": "etaHEN Update 2.4B",
+      "image": "https://opengraph.githubassets.com/1/LightningMods/etaHEN",
+      "url": "https://github.com/etaHEN/etaHEN/releases/tag/2.4B",
+      "date": "2025-12-02T00:55:39Z",
+      "textRu": "🔥 etaHEN 2.4B update 🚀  \nПоддерживает PS5 Payload 8.40–10.01 | Новая панель GPU/Cpu Temp + локальный IP | Обновлен Kstuff, установка фоновок PKG → [etaHEN](https://t.co/6oT7kLQ7rF) #взломPS5 #PS5hack #etahen24b (239с)"
+    },
+    {
+      "id": "gh_LightningMods/etaHEN_244952817",
+      "tag": "PS5",
+      "source": "PS5: etaHEN",
+      "title": "etaHEN Update 2.3B",
+      "image": "https://opengraph.githubassets.com/1/LightningMods/etaHEN",
+      "url": "https://github.com/etaHEN/etaHEN/releases/tag/2.3B",
+      "date": "2025-09-05T01:28:23Z",
+      "textRu": "etaHEN v2.3B обновился:  \n🔹Теперь видно ID игр прямо на экране приставки  \n🔹Добавлены читы в меню игры без запуска  \n🔹Можно отключить кастомные опции в настройках  \n🔹Автоизвлечение дисков после старта (BD-J, LUA)  \n🔹Поддержка ELF-плагинов с автостартом  \n🔹Расширили меню о программе, добавили способы доната и список проектов 📦 #etaHEN #взломконсолей"
+    }
+  ]
+}
