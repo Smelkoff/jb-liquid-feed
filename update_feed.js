@@ -1,0 +1,118 @@
+const fs = require('fs');
+
+process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
+
+const SOURCES = [
+  { name: 'Switch 2: kaiHEN', tag: 'Switch 2', type: 'github', repo: 'ouncebrew/kaiHEN', img: 'https://opengraph.githubassets.com/1/ouncebrew/kaiHEN' },
+  { name: 'PS5: etaHEN', tag: 'PS5', type: 'github', repo: 'LightningMods/etaHEN', img: 'https://opengraph.githubassets.com/1/LightningMods/etaHEN' },
+  { name: 'Wololo Scene', tag: 'PS5', type: 'rss', url: 'https://wololo.net/feed/' }
+];
+
+async function run() {
+  let feed = { updatedAt: null, posts: [] };
+  if (fs.existsSync('feed.json')) {
+    feed = JSON.parse(fs.readFileSync('feed.json', 'utf8'));
+  }
+
+  const seenIds = new Set(feed.posts.map(p => p.id));
+  const freshItems = [];
+
+  for (const src of SOURCES) {
+    try {
+      if (src.type === 'github') {
+        const res = await fetch(`https://api.github.com/repos/${src.repo}/releases?per_page=3`, {
+          headers: { 'User-Agent': 'JB-Liquid-Feed' }
+        });
+        const releases = await res.json();
+        if (Array.isArray(releases)) {
+          for (const rel of releases) {
+            const id = `gh_${src.repo}_${rel.id}`;
+            if (!seenIds.has(id)) {
+              freshItems.push({
+                id, tag: src.tag, source: src.name,
+                title: rel.name || rel.tag_name,
+                raw: (rel.body || '').slice(0, 700),
+                image: src.img, url: rel.html_url,
+                date: rel.published_at || new Date().toISOString()
+              });
+            }
+          }
+        }
+      } else if (src.type === 'rss') {
+        const res = await fetch(src.url);
+        const xml = await res.text();
+        const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0, 10);
+        for (const [, block] of items) {
+          const title = (block.match(/<title><!\[CDATA\[(.*?)\]\]><\/title>/) || [])[1] || '';
+          const link = (block.match(/<link>(.*?)<\/link>/) || [])[1] || '';
+          const imgMatch = block.match(/<img[^>]+src="([^">]+)"/);
+          if (/ps5|14\.2|14\.1|switch\s?2|23\.5|kaihen|ns2jb|gta/i.test(title)) {
+            const id = `rss_${link}`;
+            if (!seenIds.has(id)) {
+              const isSw2 = /switch\s?2|23\.5|kaihen|ns2jb/i.test(title);
+              freshItems.push({
+                id, tag: isSw2 ? 'Switch 2' : 'PS5', source: src.name,
+                title, raw: title,
+                image: imgMatch ? imgMatch[1] : null,
+                url: link, date: new Date().toISOString()
+              });
+            }
+          }
+        }
+      }
+    } catch (e) {
+      console.error('Ошибка источника:', src.name, e.message);
+    }
+  }
+
+  if (freshItems.length === 0) {
+    console.log('Новых постов нет.');
+    return;
+  }
+
+  for (const item of freshItems) {
+    item.textRu = await translateToTweet(item, process.env.GIGACHAT_AUTH_KEY);
+    delete item.raw;
+  }
+
+  feed.updatedAt = new Date().toISOString();
+  feed.posts = [...freshItems, ...feed.posts].slice(0, 50);
+  fs.writeFileSync('feed.json', JSON.stringify(feed, null, 2));
+  console.log('Добавлено постов:', freshItems.length);
+}
+
+async function translateToTweet(item, authKey) {
+  try {
+    const tokenRes = await fetch('https://ngw.devices.sberbank.ru:9443/api/v2/oauth', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+        'Accept': 'application/json',
+        'RqUID': crypto.randomUUID(),
+        'Authorization': `Basic ${authKey}`
+      },
+      body: 'scope=GIGACHAT_API_PERS'
+    });
+    const { access_token } = await tokenRes.json();
+
+    const prompt = `Напиши короткий пост для новостной ленты в стиле Twitter (до 240 символов) на русском языке по этому релизу взлома консолей. Укажи версию прошивки и суть изменения без воды и хэштегов:\n\nЗаголовок: ${item.title}\nОписание: ${item.raw}`;
+
+    const chatRes = await fetch('https://gigachat.devices.sberbank.ru/api/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${access_token}`
+      },
+      body: JSON.stringify({
+        model: 'GigaChat',
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+    const data = await chatRes.json();
+    return data?.choices?.[0]?.message?.content || item.title;
+  } catch (e) {
+    return item.title;
+  }
+}
+
+run();

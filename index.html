@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>JB Liquid Feed</title>
+  <style>
+    :root {
+      --bg-grad: radial-gradient(circle at 15% 10%, #e0ecff 0%, #f5f7fa 45%, #e8eef5 100%);
+      --glass: rgba(255, 255, 255, 0.58);
+      --glass-strong: rgba(255, 255, 255, 0.78);
+      --border: rgba(255, 255, 255, 0.75);
+      --shadow: 0 8px 32px rgba(31, 38, 135, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+      --text: #111318;
+      --sub: #636874;
+      --accent: #007aff;
+      --pill-bg: rgba(120, 120, 128, 0.12);
+    }
+    [data-theme="dark"] {
+      --bg-grad: radial-gradient(circle at 20% 0%, #162238 0%, #090a0f 50%, #000000 100%);
+      --glass: rgba(28, 30, 38, 0.55);
+      --glass-strong: rgba(20, 22, 28, 0.78);
+      --border: rgba(255, 255, 255, 0.14);
+      --shadow: 0 10px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      --text: #f2f4f8;
+      --sub: #8e94a0;
+      --accent: #0a84ff;
+      --pill-bg: rgba(255, 255, 255, 0.09);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: calc(env(safe-area-inset-top) + 12px) 14px 48px;
+      background: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+      transition: background 0.4s ease, color 0.3s ease;
+    }
+    .container { max-width: 600px; margin: 0 auto; }
+    .topbar {
+      position: sticky; top: calc(env(safe-area-inset-top) + 8px); z-index: 20;
+      background: var(--glass-strong);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      border-radius: 24px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .topbar h1 { font-size: 18px; font-weight: 700; margin: 0; letter-spacing: -0.3px; }
+    .theme-btn {
+      background: var(--pill-bg); border: 1px solid var(--border); color: var(--text);
+      border-radius: 50%; width: 34px; height: 34px; font-size: 16px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .tabs {
+      display: flex; gap: 6px; padding: 5px;
+      background: var(--glass);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      border-radius: 20px;
+      margin-bottom: 16px;
+    }
+    .tab {
+      flex: 1; text-align: center; padding: 9px 12px; border-radius: 15px;
+      font-size: 14px; font-weight: 600; color: var(--sub); cursor: pointer; transition: all 0.25s ease;
+    }
+    .tab.active {
+      background: var(--glass-strong); color: var(--text);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.4);
+    }
+    .card {
+      display: block; text-decoration: none; color: inherit;
+      background: var(--glass);
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      border-radius: 24px;
+      padding: 16px;
+      margin-bottom: 14px;
+      transition: transform 0.2s ease;
+    }
+    .card:active { transform: scale(0.985); }
+    .card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .avatar {
+      width: 38px; height: 38px; border-radius: 13px;
+      background: var(--pill-bg); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; font-size: 19px;
+    }
+    .source { font-weight: 700; font-size: 15px; }
+    .meta { font-size: 12px; color: var(--sub); }
+    .body { font-size: 15px; line-height: 1.48; white-space: pre-line; margin-bottom: 12px; }
+    .media {
+      width: 100%; border-radius: 16px; max-height: 240px; object-fit: cover;
+      border: 1px solid var(--border); margin-bottom: 10px; display: block;
+    }
+    .link { font-size: 13px; font-weight: 600; color: var(--accent); }
+    .empty { text-align: center; padding: 40px 20px; color: var(--sub); font-size: 15px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div>
+        <h1>PS5 & Switch 2</h1>
+        <div id="updated" class="meta">Загрузка...</div>
+      </div>
+      <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="Сменить тему">🌓</button>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active" onclick="filterFeed('all', this)">Все</div>
+      <div class="tab" onclick="filterFeed('PS5', this)">PS5</div>
+      <div class="tab" onclick="filterFeed('Switch 2', this)">Switch 2</div>
+    </div>
+
+    <div id="feed"><div class="empty">Загрузка ленты...</div></div>
+  </div>
+
+  <script>
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      document.getElementById('themeBtn').innerText = theme === 'dark' ? '☀️' : '🌙';
+    }
+    const savedTheme = localStorage.getItem('theme');
+    applyTheme(savedTheme || (prefersDark.matches ? 'dark' : 'light'));
+    prefersDark.addEventListener('change', e => {
+      if (!localStorage.getItem('theme')) applyTheme(e.matches ? 'dark' : 'light');
+    });
+    function toggleTheme() {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('theme', next);
+      applyTheme(next);
+    }
+
+    let allPosts = [];
+    async function loadFeed() {
+      try {
+        const res = await fetch('./feed.json?t=' + Date.now());
+        const data = await res.json();
+        allPosts = data.posts || [];
+        if (data.updatedAt) {
+          const d = new Date(data.updatedAt);
+          document.getElementById('updated').innerText = 'Обновлено: ' + d.toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit'});
+        }
+        render(allPosts);
+      } catch {
+        document.getElementById('updated').innerText = 'Ожидает первого запуска';
+        document.getElementById('feed').innerHTML = '<div class="empty">Запусти workflow в GitHub Actions, чтобы собрать первые новости.</div>';
+      }
+    }
+
+    function filterFeed(tag, el) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      render(tag === 'all' ? allPosts : allPosts.filter(p => p.tag === tag));
+    }
+
+    function render(posts) {
+      if (!posts.length) {
+        document.getElementById('feed').innerHTML = '<div class="empty">В этой категории пока пусто</div>';
+        return;
+      }
+      document.getElementById('feed').innerHTML = posts.map(p => `
+        <a class="card" href="${p.url}" target="_blank" rel="noopener">
+          <div class="card-head">
+            <div class="avatar">${p.tag === 'PS5' ? '🎮' : '🕹️'}</div>
+            <div>
+              <div class="source">${p.source}</div>
+              <div class="meta">${p.tag} · ${new Date(p.date).toLocaleDateString('ru-RU', {day:'numeric', month:'short'})}</div>
+            </div>
+          </div>
+          <div class="body">${p.textRu}</div>
+          ${p.image ? `<img class="media" src="${p.image}" loading="lazy" onerror="this.style.display='none'">` : ''}
+          <div class="link">Открыть оригинал →</div>
+        </a>
+      `).join('');
+    }
+    loadFeed();
+  </script>
+</body>
+</html>
