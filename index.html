@@ -5,56 +5,56 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="JB Glass">
-  <link rel="apple-touch-icon" sizes="512x512" href="apple-touch-icon.png">
-  <link rel="icon" type="image/png" href="apple-touch-icon.png">
-  <title>JB Glass</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="./apple-touch-icon.png">
+  <title>JB Liquid</title>
   <style>
     :root {
       --bg-base: #eef3fb;
-      --orb-1: #3b9eff;
-      --orb-2: #b967ff;
-      --orb-3: #00d2be;
-      /* Высокая прозрачность без мутной пелены + четкие блики */
-      --glass-bg: rgba(255, 255, 255, 0.22);
-      --glass-bar: rgba(255, 255, 255, 0.28);
-      --rim-top: rgba(255, 255, 255, 0.98);
-      --rim-side: rgba(255, 255, 255, 0.25);
-      --rim-bottom: rgba(255, 255, 255, 0.75);
-      --shadow-glass:
-        0 14px 34px -6px rgba(15, 30, 65, 0.12),
-        0 2px 8px rgba(15, 30, 65, 0.05),
+      --grid-color: rgba(15, 25, 45, 0.05);
+      --orb-1: rgba(0, 122, 255, 0.45);
+      --orb-2: rgba(175, 82, 222, 0.38);
+      --orb-3: rgba(0, 199, 190, 0.38);
+      --glass-fill: linear-gradient(135deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.06) 50%, rgba(255,255,255,0.18) 100%);
+      --glass-bar: rgba(255, 255, 255, 0.16);
+      --rim-top: rgba(255, 255, 255, 0.96);
+      --rim-bot: rgba(255, 255, 255, 0.25);
+      --refract-cyan: rgba(0, 180, 255, 0.28);
+      --refract-pink: rgba(255, 60, 160, 0.22);
+      --shadow-lens:
+        0 14px 34px -6px rgba(15, 25, 50, 0.14),
         inset 0 1.5px 1px var(--rim-top),
-        inset 0 -1.5px 1.5px var(--rim-bottom),
-        inset 1.5px 0 1px rgba(255, 255, 255, 0.65),
-        inset -1.5px 0 1px rgba(255, 255, 255, 0.45);
-      --text-main: #0a0d14;
-      --text-sec: #424957;
+        inset 0 -1.5px 1.5px var(--rim-bot),
+        inset 2px 0 3px var(--refract-cyan),
+        inset -2px 0 3px var(--refract-pink);
+      --text-main: #0a0c10;
+      --text-sec: #484f5e;
       --accent: #007aff;
-      --pill-active: rgba(255, 255, 255, 0.68);
+      --pill-active: rgba(255, 255, 255, 0.52);
     }
 
     [data-theme="dark"] {
-      --bg-base: #030407;
-      --orb-1: #0a66ff;
-      --orb-2: #8a2be2;
-      --orb-3: #00a896;
-      /* Чистое темное стекло с максимальной прозрачностью и хрустальной кромкой */
-      --glass-bg: rgba(18, 22, 32, 0.24);
-      --glass-bar: rgba(16, 19, 28, 0.34);
-      --rim-top: rgba(255, 255, 255, 0.52);
-      --rim-side: rgba(255, 255, 255, 0.08);
-      --rim-bottom: rgba(255, 255, 255, 0.24);
-      --shadow-glass:
+      --bg-base: #040508;
+      --grid-color: rgba(255, 255, 255, 0.045);
+      --orb-1: rgba(10, 110, 255, 0.42);
+      --orb-2: rgba(150, 50, 240, 0.35);
+      --orb-3: rgba(0, 185, 175, 0.30);
+      --glass-fill: linear-gradient(135deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.02) 50%, rgba(255,255,255,0.07) 100%);
+      --glass-bar: rgba(20, 24, 34, 0.22);
+      --rim-top: rgba(255, 255, 255, 0.42);
+      --rim-bot: rgba(255, 255, 255, 0.08);
+      --refract-cyan: rgba(50, 190, 255, 0.26);
+      --refract-pink: rgba(210, 80, 255, 0.22);
+      --shadow-lens:
         0 18px 42px -8px rgba(0, 0, 0, 0.75),
-        inset 0 1.5px 1px var(--rim-top),
-        inset 0 -1px 1px var(--rim-bottom),
-        inset 1px 0 1px rgba(255, 255, 255, 0.22),
-        inset -1px 0 1px rgba(255, 255, 255, 0.14);
-      --text-main: #f7f9fc;
-      --text-sec: #9aa2b4;
-      --accent: #3898ff;
-      --pill-active: rgba(255, 255, 255, 0.18);
+        inset 0 1px 1px var(--rim-top),
+        inset 0 -1px 1.5px var(--rim-bot),
+        inset 2px 0 4px var(--refract-cyan),
+        inset -2px 0 4px var(--refract-pink);
+      --text-main: #f6f8fc;
+      --text-sec: #9aa2b2;
+      --accent: #2997ff;
+      --pill-active: rgba(255, 255, 255, 0.16);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -62,70 +62,70 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background: var(--bg-base);
+      background-color: var(--bg-base);
+      background-image:
+        linear-gradient(var(--grid-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+      background-size: 32px 32px;
       color: var(--text-main);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif;
-      padding: calc(env(safe-area-inset-top) + 12px) 16px 104px;
+      padding: calc(env(safe-area-inset-top) + 12px) 16px 96px;
       overflow-x: hidden;
-      transition: background 0.45s ease, color 0.3s ease;
+      transition: background-color 0.4s ease, color 0.3s ease;
     }
 
-    /* Контрастные живые сферы позади, чтобы сквозь прозрачное стекло читалось преломление */
     .ambient {
       position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
     }
     .orb {
-      position: absolute; border-radius: 50%; filter: blur(42px); opacity: 0.55;
-      animation: drift 14s ease-in-out infinite alternate;
+      position: absolute; border-radius: 50%; filter: blur(48px);
+      animation: float 14s ease-in-out infinite alternate;
     }
-    .orb-1 { width: 290px; height: 290px; top: -40px; left: -50px; background: var(--orb-1); }
-    .orb-2 { width: 260px; height: 260px; top: 34%; right: -60px; background: var(--orb-2); animation-delay: -4s; }
-    .orb-3 { width: 310px; height: 310px; bottom: 4%; left: -20px; background: var(--orb-3); animation-delay: -8s; }
-    .grid-mesh {
-      position: absolute; inset: 0;
-      background-image: radial-gradient(rgba(128,128,128,0.16) 1px, transparent 1px);
-      background-size: 24px 24px;
-    }
+    .orb-1 { width: 300px; height: 300px; top: -40px; left: -50px; background: var(--orb-1); }
+    .orb-2 { width: 270px; height: 270px; top: 36%; right: -70px; background: var(--orb-2); animation-delay: -5s; }
+    .orb-3 { width: 290px; height: 290px; bottom: -30px; left: 8%; background: var(--orb-3); animation-delay: -9s; }
 
-    @keyframes drift {
+    @keyframes float {
       0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(28px, 36px) scale(1.1); }
+      100% { transform: translate(26px, 30px) scale(1.06); }
     }
 
     .container { max-width: 580px; margin: 0 auto; }
 
-    /* Хрустальное стекло с минимальной мутностью и эффектом линзы по краям */
+    /* Чистый преломляющий хрусталь без мутного мыла */
     .crystal-glass {
       position: relative;
-      background: var(--glass-bg);
-      backdrop-filter: blur(11px) saturate(190%) contrast(108%);
-      -webkit-backdrop-filter: blur(11px) saturate(190%) contrast(108%);
-      box-shadow: var(--shadow-glass);
+      background: var(--glass-fill);
+      backdrop-filter: blur(2.5px) saturate(240%) contrast(112%);
+      -webkit-backdrop-filter: blur(2.5px) saturate(240%) contrast(112%);
+      box-shadow: var(--shadow-lens);
       border-radius: 28px;
       overflow: hidden;
     }
-    /* Двойная преломляющая кромка (refraction rim) */
+
+    /* Оптическая фаска по краям линзы (имитация преломления по периметру) */
     .crystal-glass::before {
       content: "";
-      position: absolute; inset: 0; border-radius: inherit; padding: 1.2px;
-      background: linear-gradient(135deg, var(--rim-top) 0%, var(--rim-side) 45%, var(--rim-bottom) 100%);
+      position: absolute; inset: 0; border-radius: inherit; padding: 1.25px;
+      background: linear-gradient(135deg, var(--rim-top), var(--refract-cyan) 35%, var(--rim-bot) 65%, var(--rim-top));
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
       pointer-events: none;
     }
-    /* Внутренний оптический блик как на выпуклой линзе iOS 26 */
+
+    /* Внутренний дугообразный блик на поверхности капли */
     .crystal-glass::after {
       content: "";
-      position: absolute; top: 0; left: 8%; right: 8%; height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.85), transparent);
+      position: absolute; top: 0; left: 8%; right: 8%; height: 42%;
+      background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.32) 0%, rgba(255,255,255,0) 75%);
       pointer-events: none;
     }
 
     .topbar {
       position: sticky; top: calc(env(safe-area-inset-top) + 8px); z-index: 30;
       padding: 12px 18px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       display: flex; justify-content: space-between; align-items: center;
       border-radius: 99px;
       background: var(--glass-bar);
@@ -136,19 +136,17 @@
     .icon-btn {
       width: 36px; height: 36px; border-radius: 50%; border: none;
       background: var(--pill-active); color: var(--text-main);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
       box-shadow: 0 2px 8px rgba(0,0,0,0.08), inset 0 1px 0 var(--rim-top);
       font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center;
       transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-    .icon-btn:active { transform: scale(0.86); }
+    .icon-btn:active { transform: scale(0.88); }
 
     .card {
       display: block; text-decoration: none; color: inherit;
       padding: 18px;
       margin-bottom: 16px;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .card:active { transform: scale(0.975); }
 
@@ -156,17 +154,17 @@
     .badge-icon {
       width: 40px; height: 40px; border-radius: 14px;
       background: var(--pill-active);
-      box-shadow: inset 0 1px 0 var(--rim-top), 0 4px 12px rgba(0,0,0,0.08);
+      box-shadow: inset 0 1px 0 var(--rim-top), 0 4px 12px rgba(0,0,0,0.06);
       display: flex; align-items: center; justify-content: center; font-size: 19px; flex-shrink: 0;
     }
     .source { font-weight: 700; font-size: 15px; letter-spacing: -0.2px; }
     .meta { font-size: 12px; color: var(--text-sec); margin-top: 2px; font-weight: 500; }
 
-    .body { font-size: 15px; line-height: 1.5; letter-spacing: -0.15px; white-space: pre-line; margin-bottom: 12px; }
+    .body { font-size: 15px; line-height: 1.5; letter-spacing: -0.15px; white-space: pre-line; margin-bottom: 12px; font-weight: 450; }
 
     .media-wrap {
       border-radius: 18px; overflow: hidden; margin-bottom: 12px;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.14), inset 0 0 0 1px var(--rim-side);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.14), inset 0 0 0 1px var(--rim-bot);
     }
     .media { width: 100%; max-height: 230px; object-fit: cover; display: block; }
 
@@ -194,7 +192,7 @@
     .tab.active {
       background: var(--pill-active);
       color: var(--text-main);
-      box-shadow: 0 4px 14px rgba(0,0,0,0.14), inset 0 1px 0 var(--rim-top);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12), inset 0 1px 0 var(--rim-top);
     }
 
     .empty { text-align: center; padding: 48px 20px; color: var(--text-sec); font-size: 15px; }
@@ -202,7 +200,6 @@
 </head>
 <body>
   <div class="ambient">
-    <div class="grid-mesh"></div>
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
     <div class="orb orb-3"></div>
@@ -260,7 +257,7 @@
           if (target) {
             setTimeout(() => {
               target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-              target.style.boxShadow = '0 0 0 2px var(--accent), var(--shadow-glass)';
+              target.style.boxShadow = '0 0 0 2px var(--accent), var(--shadow-lens)';
             }, 250);
           }
         }
