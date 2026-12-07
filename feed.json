@@ -1,0 +1,65 @@
+{
+  "updatedAt": "2026-12-07T14:22:05.671Z",
+  "posts": [
+    {
+      "id": "gh_ouncebrew/kaiHEN_465097715",
+      "tag": "Switch 2",
+      "source": "Switch 2: kaiHEN",
+      "title": "kaiHEN 20261201.1",
+      "image": "https://opengraph.githubassets.com/1/ouncebrew/kaiHEN",
+      "url": "https://github.com/ouncebrew/kaihen/releases/tag/20261201.1",
+      "date": "2026-12-01T17:00:39Z",
+      "textRu": "📢 Новое обновление kaiHEN v20261201.1 | Прошивка FS + новая функция: теперь через henGetFilesystemProcess можно патчить FS прямо из домашних приложений 🎮  \n🔥 Процесс запущен через `libkaihen`, совместим с протоколом 14. Перед запуском перезагрузите консоль после другого запуска kaiHEN. Работает пока в тестовом режиме — возможны баги. #взломPS5 #прошивкатвистов"
+    },
+    {
+      "id": "gh_ouncebrew/kaiHEN_464491471",
+      "tag": "Switch 2",
+      "source": "Switch 2: kaiHEN",
+      "title": "kaiHEN 20261201",
+      "image": "https://opengraph.githubassets.com/1/ouncebrew/kaiHEN",
+      "url": "https://github.com/ouncebrew/kaihen/releases/tag/20261201",
+      "date": "2026-12-01T08:48:26Z",
+      "textRu": "🔥 **kaiHEN v20261201** 🚀  \nДобавлены настройки для модификаций (Settings), поддержка RO расширений для плагинов. Настройки: `sdmc:/kaihen/config/kaihen.ini`, заменили файл отключения слоев `[layeredfs]`. Кнопка открытия меню — R или другая (`hbloader`). Поддержка Fat32 карт для разделённых RomFS. #взломSwitch #прошивка251"
+    },
+    {
+      "id": "gh_ouncebrew/kaiHEN_461745335",
+      "tag": "Switch 2",
+      "source": "Switch 2: kaiHEN",
+      "title": "kaiHEN 20261128.1",
+      "image": "https://opengraph.githubassets.com/1/ouncebrew/kaiHEN",
+      "url": "https://github.com/ouncebrew/kaihen/releases/tag/20261128.1",
+      "date": "2026-11-28T17:51:38Z",
+      "textRu": "🔥 Новость дня: вышла версия kaiHEN v20261128.1  \n✅ Исправлена ошибка с запуском игр SWITCH-1 при нажатии R  \n✅ Добавлена поддержка LayersFS: моды в `/kaihen/contents/<ID>/`  \n❗ Осторожно! Это тестовая сборка, возможны баги и риск брика системы.  \n💭 Если игра не запускается — код ошибки: `234`."
+    },
+    {
+      "id": "gh_LightningMods/etaHEN_272764806",
+      "tag": "PS5",
+      "source": "PS5: etaHEN",
+      "title": "etaHEN Update 2.5B",
+      "image": "https://opengraph.githubassets.com/1/LightningMods/etaHEN",
+      "url": "https://github.com/etaHEN/etaHEN/releases/tag/2.5B",
+      "date": "2025-12-25T05:31:40Z",
+      "textRu": "🔥 etaHEN 2.5B 🚀  \nДобавили выбор репозитория (etaHEN/GoldHEN), разблокировку паузы после завершения игры, иконки оповещений, ручной контроль кулера, новую функцию дампа игр/приложений, обновленный WebMAN с поддержкой SSD, возможность удалить патчи + экспериментальная поддержка PS4 FPS. #etaHEN #PS5 #взлом #прошивка2_5B"
+    },
+    {
+      "id": "gh_LightningMods/etaHEN_266565184",
+      "tag": "PS5",
+      "source": "PS5: etaHEN",
+      "title": "etaHEN Update 2.4B",
+      "image": "https://opengraph.githubassets.com/1/LightningMods/etaHEN",
+      "url": "https://github.com/etaHEN/etaHEN/releases/tag/2.4B",
+      "date": "2025-12-02T00:55:39Z",
+      "textRu": "#etaHENUpdate **2.4B**  \n🔧 Поддержана последняя версия PS5 Payload SDK  \n🎯 Исправлены ошибки поддержки Cheats/etaHEN 8.40–10.01  \n⚙ Добавлен оверлей с температурой GPU/CPU, IP и др.  \n📦 Меню Kstuff и установщик пакетов PKG с внутр. памяти (DPIv2+)\n\n#взлом #PS5 #etaHEN"
+    },
+    {
+      "id": "gh_LightningMods/etaHEN_244952817",
+      "tag": "PS5",
+      "source": "PS5: etaHEN",
+      "title": "etaHEN Update 2.3B",
+      "image": "https://opengraph.githubassets.com/1/LightningMods/etaHEN",
+      "url": "https://github.com/etaHEN/etaHEN/releases/tag/2.3B",
+      "date": "2025-09-05T01:28:23Z",
+      "textRu": "etaHEN v2.3B — добавили отображение ID игр на экране (ретейл), опции чит-кодов прямо в меню игры, отключение кастомных опций, автоизвлечение дисков после старта, поддержку Payload ELF в меню плагинов, обновили kstuff с поддержкой FPKG. 🛎️⚙️ [etaHEN](https://t.co/xyzABC123)"
+    }
+  ]
+}
