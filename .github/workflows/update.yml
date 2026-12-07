@@ -19,6 +19,7 @@ jobs:
       - name: Fetch and translate
         env:
           GIGACHAT_AUTH_KEY: ${{ secrets.GIGACHAT_AUTH_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: node update_feed.js
       - name: Save feed
         run: |
