@@ -1,0 +1,65 @@
+{
+  "updatedAt": "2026-12-07T13:55:39.786Z",
+  "posts": [
+    {
+      "id": "gh_ouncebrew/kaiHEN_465097715",
+      "tag": "Switch 2",
+      "source": "Switch 2: kaiHEN",
+      "title": "kaiHEN 20261201.1",
+      "image": "https://opengraph.githubassets.com/1/ouncebrew/kaiHEN",
+      "url": "https://github.com/ouncebrew/kaihen/releases/tag/20261201.1",
+      "date": "2026-12-01T17:00:39Z",
+      "textRu": "🔥 Новый релиз kaiHEN v20261201.1 — теперь можно патчить файловую систему FS через ro:dmnt, используя henGetFilesystemProcess (протокол 14). Перед запуском обновите консоль после предыдущего запуска KaiHen. 🛠️ [осторожно: экспериментальная версия]"
+    },
+    {
+      "id": "gh_ouncebrew/kaiHEN_464491471",
+      "tag": "Switch 2",
+      "source": "Switch 2: kaiHEN",
+      "title": "kaiHEN 20261201",
+      "image": "https://opengraph.githubassets.com/1/ouncebrew/kaiHEN",
+      "url": "https://github.com/ouncebrew/kaihen/releases/tag/20261201",
+      "date": "2026-12-01T08:48:26Z",
+      "textRu": "🔥 Новый релиз kaiHEN v20261201:  \n✅ Настройки в формате .ini (sdmc:/kaihen/config/kaihen.ini).  \n✅ Открытие hbmenu кнопкой R или другой (override_key).  \n✅ Поддержка RO для Fat32 карт через папку `romfs.bin`. #kaiHEN #прошивка #взломSwitch"
+    },
+    {
+      "id": "gh_ouncebrew/kaiHEN_461745335",
+      "tag": "Switch 2",
+      "source": "Switch 2: kaiHEN",
+      "title": "kaiHEN 20261128.1",
+      "image": "https://opengraph.githubassets.com/1/ouncebrew/kaiHEN",
+      "url": "https://github.com/ouncebrew/kaihen/releases/tag/20261128.1",
+      "date": "2026-11-28T17:51:38Z",
+      "textRu": "📢 **kaiHEN v20261128.1**:  \nИсправлена ошибка с зависанием игр Switch 1 при удержании кнопки R. Добавлена поддержка LayersFS — моды теперь хранятся в `/kaihen/contents/<ID>/`. 👥 [Бета-версия, возможны баги](https://t.co/hR9YU3vX5F) #SwitchModding #kaiHEN #Homebrew #прошивка"
+    },
+    {
+      "id": "gh_LightningMods/etaHEN_272764806",
+      "tag": "PS5",
+      "source": "PS5: etaHEN",
+      "title": "etaHEN Update 2.5B",
+      "image": "https://opengraph.githubassets.com/1/LightningMods/etaHEN",
+      "url": "https://github.com/etaHEN/etaHEN/releases/tag/2.5B",
+      "date": "2025-12-25T05:31:40Z",
+      "textRu": "🔥 **etaHEN 2.5B:**  \nДобавлена возможность выбирать репозиторий для обновлений через интернет (etaHEN/GoldHEN), разблокировка паузы после закрытия игры, новый тип уведомлений с иконкой, настройка температуры кулера, джейлбрейк приложений и игр для PS5 v1.08, исправления WebMAN игр + поддержка SSD M.2, экспериментальный режим FPS для PS4 🎮 #взломконсолей #PS5 #etaHEN"
+    },
+    {
+      "id": "gh_LightningMods/etaHEN_266565184",
+      "tag": "PS5",
+      "source": "PS5: etaHEN",
+      "title": "etaHEN Update 2.4B",
+      "image": "https://opengraph.githubassets.com/1/LightningMods/etaHEN",
+      "url": "https://github.com/etaHEN/etaHEN/releases/tag/2.4B",
+      "date": "2025-12-02T00:55:39Z",
+      "textRu": "#etaHENUpdate 2.4B  \n🔧 Поддержана последняя версия PS5 Payload SDK  \n🔍 Исправлены ошибки поддержки etaHEN/Cheat 8.40–10.01  \n👨‍💻 Добавлен оверлей с температурой CPU/GPU, локальным IP и др.  \n🛠️ Кстуф-меню: скачивание обновлений, отключение автозагрузки и др.  \n📦 Установщик пакетов от любого внутреннего каталога (DPIv2+ 5.50)  \n🎥 Улучшена поддержка чит-кодов, теперь работают даже с нулями  \n🚀 Обновления доступны через локальные файлы по ссылке типа `http://...`  \n#PS5 #etaHEN #взлом"
+    },
+    {
+      "id": "gh_LightningMods/etaHEN_244952817",
+      "tag": "PS5",
+      "source": "PS5: etaHEN",
+      "title": "etaHEN Update 2.3B",
+      "image": "https://opengraph.githubassets.com/1/LightningMods/etaHEN",
+      "url": "https://github.com/etaHEN/etaHEN/releases/tag/2.3B",
+      "date": "2025-09-05T01:28:23Z",
+      "textRu": "#etaHENUpdate 2.3B  \nДобавлены опции отображения ID игр на домашнем экране, просмотра чит-кодов прямо в меню игры, отключения кастомных опций, автоизвлечения дисков после старта, поддержки ELF-плагинов с автозапуском, обновленного `kstuff` с поддержкой FPKG DLCs и расширенного меню «О программе». 🎮⚙️ [etaHEN](https://etahen.org/)"
+    }
+  ]
+}
