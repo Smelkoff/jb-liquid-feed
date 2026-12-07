@@ -2,335 +2,171 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-  <title>JB Liquid</title>
+  <title>JB Lens</title>
   <style>
     :root {
-      --bg-base: #f2f5fb;
-      --grid-color: rgba(15, 25, 50, 0.045);
-      --orb-1: rgba(0, 132, 255, 0.32);
-      --orb-2: rgba(168, 85, 247, 0.25);
-      --orb-3: rgba(6, 182, 212, 0.24);
-
-      /* Чистое преломляющее стекло (как в Safari / Telegram на iOS) */
-      --glass-card: rgba(255, 255, 255, 0.14);
-      --glass-bar: rgba(255, 255, 255, 0.18);
-      --rim-top: rgba(255, 255, 255, 0.98);
-      --rim-bottom: rgba(255, 255, 255, 0.55);
-      --rim-edge: rgba(120, 160, 255, 0.35);
-
-      /* Эффект преломления линзы по периметру */
-      --lens-shadow:
-        0 14px 34px -6px rgba(15, 25, 55, 0.14),
-        0 2px 6px rgba(15, 25, 55, 0.05),
-        inset 0 2px 2px var(--rim-top),
-        inset 0 -2px 3px var(--rim-bottom),
-        inset 3px 0 4px rgba(0, 170, 255, 0.24),
-        inset -3px 0 4px rgba(255, 70, 180, 0.20),
-        inset 0 0 14px rgba(255, 255, 255, 0.32);
-
-      --text-main: #0b0d12;
-      --text-sec: #525866;
+      --bg: #f2f5fb;
+      --grid: rgba(0, 90, 210, 0.08);
+      --orb1: rgba(0, 130, 255, 0.45);
+      --orb2: rgba(185, 75, 255, 0.38);
+      --glass: rgba(255, 255, 255, 0.14);
+      --rim-hi: rgba(255, 255, 255, 0.98);
+      --rim-lo: rgba(255, 255, 255, 0.25);
+      --chroma-a: rgba(0, 180, 255, 0.35);
+      --chroma-b: rgba(255, 60, 180, 0.28);
+      --text: #0a0c10;
+      --sub: #525866;
       --accent: #007aff;
-      --pill-active: rgba(255, 255, 255, 0.86);
+      --pill: rgba(255, 255, 255, 0.78);
     }
-
     [data-theme="dark"] {
-      --bg-base: #000000;
-      --grid-color: rgba(255, 255, 255, 0.045);
-      --orb-1: rgba(10, 110, 255, 0.35);
-      --orb-2: rgba(140, 50, 235, 0.28);
-      --orb-3: rgba(0, 195, 180, 0.22);
-
-      --glass-card: rgba(28, 30, 38, 0.22);
-      --glass-bar: rgba(24, 26, 34, 0.28);
-      --rim-top: rgba(255, 255, 255, 0.42);
-      --rim-bottom: rgba(255, 255, 255, 0.14);
-      --rim-edge: rgba(120, 180, 255, 0.25);
-
-      --lens-shadow:
-        0 18px 42px -6px rgba(0, 0, 0, 0.85),
-        inset 0 1.5px 1.5px var(--rim-top),
-        inset 0 -1.5px 2px var(--rim-bottom),
-        inset 3px 0 5px rgba(0, 170, 255, 0.26),
-        inset -3px 0 5px rgba(255, 65, 175, 0.22),
-        inset 0 0 16px rgba(255, 255, 255, 0.06);
-
-      --text-main: #f5f7fa;
-      --text-sec: #8e95a5;
+      --bg: #030407;
+      --grid: rgba(90, 165, 255, 0.10);
+      --orb1: rgba(10, 115, 255, 0.42);
+      --orb2: rgba(155, 50, 240, 0.34);
+      --glass: rgba(20, 24, 34, 0.18);
+      --rim-hi: rgba(255, 255, 255, 0.55);
+      --rim-lo: rgba(255, 255, 255, 0.08);
+      --chroma-a: rgba(40, 200, 255, 0.32);
+      --chroma-b: rgba(230, 70, 255, 0.26);
+      --text: #f5f7fc;
+      --sub: #8e96a8;
       --accent: #0a84ff;
-      --pill-active: rgba(255, 255, 255, 0.18);
+      --pill: rgba(255, 255, 255, 0.16);
     }
-
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
     body {
-      margin: 0;
-      min-height: 100vh;
-      background-color: var(--bg-base);
+      margin: 0; min-height: 100vh; color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+      padding: calc(env(safe-area-inset-top) + 12px) 15px 96px;
+      background-color: var(--bg);
       background-image:
-        linear-gradient(var(--grid-color) 1px, transparent 1px),
-        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
-      background-size: 26px 26px;
+        radial-gradient(circle at 15% 12%, var(--orb1), transparent 44%),
+        radial-gradient(circle at 85% 45%, var(--orb2), transparent 48%),
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px, 24px 24px;
       background-attachment: fixed;
-      color: var(--text-main);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif;
-      padding: calc(env(safe-area-inset-top) + 12px) 16px 104px;
-      overflow-x: hidden;
-      transition: background-color 0.4s ease, color 0.3s ease;
     }
+    .wrap { max-width: 560px; margin: 0 auto; }
 
-    .ambient {
-      position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
-    }
-    .orb {
-      position: absolute; border-radius: 50%; filter: blur(68px);
-      animation: float 16s ease-in-out infinite alternate;
-    }
-    .orb-1 { width: 320px; height: 320px; top: -40px; left: -50px; background: var(--orb-1); }
-    .orb-2 { width: 290px; height: 290px; top: 38%; right: -70px; background: var(--orb-2); animation-delay: -5s; }
-    .orb-3 { width: 310px; height: 310px; bottom: -30px; left: 8%; background: var(--orb-3); animation-delay: -10s; }
-
-    @keyframes float {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(22px, 30px) scale(1.08); }
-    }
-
-    .container { max-width: 580px; margin: 0 auto; }
-
-    /* Линзовое стекло с рефракцией (SVG-фильтр смещения + минимум блюра) */
-    .liquid-lens {
+    /* Чистая линза без мыла в центре + оптическое преломление по кромке */
+    .lens {
       position: relative;
-      background: var(--glass-card);
-      backdrop-filter: url(#ios-refract) blur(1.2px) saturate(185%) contrast(106%);
-      -webkit-backdrop-filter: blur(1.5px) saturate(185%) contrast(106%);
-      box-shadow: var(--lens-shadow);
+      background: var(--glass);
+      backdrop-filter: blur(0px) saturate(140%) contrast(106%);
+      -webkit-backdrop-filter: blur(0px) saturate(140%) contrast(106%);
       border-radius: 28px;
-      overflow: hidden;
+      box-shadow:
+        0 14px 34px -8px rgba(0, 0, 0, 0.18),
+        inset 0 1.5px 0 var(--rim-hi),
+        inset 0 -1.5px 0 var(--rim-lo),
+        inset 2px 0 4px var(--chroma-a),
+        inset -2px 0 4px var(--chroma-b);
     }
-
-    /* Оптическая кромка преломления вдоль периметра (как у бара Safari и Telegram) */
-    .liquid-lens::before {
+    /* Внутренняя преломляющая кромка толщиной 5px по периметру */
+    .lens::after {
       content: "";
-      position: absolute; inset: 0; border-radius: inherit; padding: 1.5px;
-      background: linear-gradient(
-        135deg,
-        var(--rim-top) 0%,
-        rgba(0, 190, 255, 0.45) 28%,
-        var(--rim-edge) 50%,
-        rgba(255, 80, 185, 0.40) 75%,
-        var(--rim-top) 100%
-      );
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      position: absolute; inset: 0; border-radius: inherit; padding: 5px;
+      backdrop-filter: blur(1.5px) saturate(240%) contrast(145%);
+      -webkit-backdrop-filter: blur(1.5px) saturate(240%) contrast(145%);
+      background: linear-gradient(135deg, var(--rim-hi), transparent 35%, transparent 65%, var(--rim-hi));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
       pointer-events: none;
-      z-index: 2;
-    }
-
-    /* Внутренний блик выпуклой стеклянной капли */
-    .liquid-lens::after {
-      content: "";
-      position: absolute; left: 10px; right: 10px; top: 1px; height: 14px;
-      border-radius: 99px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0) 100%);
-      pointer-events: none;
-      z-index: 2;
-    }
-    [data-theme="dark"] .liquid-lens::after {
-      background: linear-gradient(180deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 100%);
     }
 
     .topbar {
       position: sticky; top: calc(env(safe-area-inset-top) + 8px); z-index: 30;
-      padding: 11px 18px;
-      margin-bottom: 16px;
+      padding: 11px 16px; margin-bottom: 16px; border-radius: 99px;
       display: flex; justify-content: space-between; align-items: center;
-      border-radius: 99px;
-      background: var(--glass-bar);
     }
     .topbar h1 { font-size: 18px; font-weight: 700; margin: 0; letter-spacing: -0.4px; }
-    .sub-time { font-size: 12px; color: var(--text-sec); margin-top: 1px; }
-
-    .icon-btn {
+    .sub { font-size: 12px; color: var(--sub); }
+    .btn {
       width: 36px; height: 36px; border-radius: 50%; border: none;
-      background: var(--pill-active); color: var(--text-main);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.10), inset 0 1px 0 var(--rim-top);
-      font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center;
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-      position: relative; z-index: 3;
-    }
-    .icon-btn:active { transform: scale(0.88); }
-
-    .card {
-      display: block; text-decoration: none; color: inherit;
-      padding: 18px;
-      margin-bottom: 16px;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .card:active { transform: scale(0.975); }
-
-    .card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; position: relative; z-index: 1; }
-    .badge-icon {
-      width: 40px; height: 40px; border-radius: 14px;
-      background: var(--pill-active);
-      box-shadow: inset 0 1px 0 var(--rim-top), 0 4px 12px rgba(0,0,0,0.08);
-      display: flex; align-items: center; justify-content: center; font-size: 19px; flex-shrink: 0;
-    }
-    .source { font-weight: 600; font-size: 15px; letter-spacing: -0.2px; }
-    .meta { font-size: 12px; color: var(--text-sec); margin-top: 2px; }
-
-    .body { font-size: 15px; line-height: 1.5; letter-spacing: -0.15px; white-space: pre-line; margin-bottom: 12px; position: relative; z-index: 1; }
-
-    .media-wrap {
-      border-radius: 18px; overflow: hidden; margin-bottom: 12px;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.14), inset 0 0 0 1px var(--rim-bottom);
-      position: relative; z-index: 1;
-    }
-    .media { width: 100%; max-height: 230px; object-fit: cover; display: block; }
-
-    .cta {
-      display: inline-flex; align-items: center; gap: 4px;
-      font-size: 13px; font-weight: 600; color: var(--accent);
-      position: relative; z-index: 1;
+      background: var(--pill); color: var(--text); font-size: 16px; cursor: pointer;
+      box-shadow: inset 0 1px 0 var(--rim-hi), 0 2px 8px rgba(0,0,0,0.1);
     }
 
-    /* Плавающий нижний бар в стиле Safari / Telegram на iOS */
-    .dock-wrap {
-      position: fixed; bottom: calc(env(safe-area-inset-bottom) + 14px); left: 0; right: 0;
-      display: flex; justify-content: center; z-index: 40; pointer-events: none; padding: 0 16px;
+    .card { display: block; text-decoration: none; color: inherit; padding: 17px; margin-bottom: 15px; transition: transform 0.2s; }
+    .card:active { transform: scale(0.98); }
+    .head { display: flex; align-items: center; gap: 11px; margin-bottom: 10px; }
+    .ico {
+      width: 38px; height: 38px; border-radius: 13px; background: var(--pill);
+      box-shadow: inset 0 1px 0 var(--rim-hi); display: flex; align-items: center; justify-content: center; font-size: 18px;
     }
-    .dock {
-      pointer-events: auto;
-      display: flex; gap: 4px; padding: 5px;
-      border-radius: 99px;
-      background: var(--glass-bar);
-      width: 100%; max-width: 360px;
-    }
-    .tab {
-      flex: 1; text-align: center; padding: 10px 14px; border-radius: 99px;
-      font-size: 14px; font-weight: 600; color: var(--text-sec); cursor: pointer;
-      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-      position: relative; z-index: 3;
-    }
-    .tab.active {
-      background: var(--pill-active);
-      color: var(--text-main);
-      box-shadow: 0 4px 14px rgba(0,0,0,0.14), inset 0 1px 0 var(--rim-top);
-    }
+    .src { font-weight: 700; font-size: 15px; }
+    .body { font-size: 15px; line-height: 1.48; white-space: pre-line; margin-bottom: 11px; }
+    .media { width: 100%; max-height: 230px; object-fit: cover; border-radius: 17px; display: block; margin-bottom: 10px; }
+    .cta { font-size: 13px; font-weight: 600; color: var(--accent); }
 
-    .empty { text-align: center; padding: 48px 20px; color: var(--text-sec); font-size: 15px; }
+    .dock-wrap { position: fixed; bottom: calc(env(safe-area-inset-bottom) + 14px); left: 0; right: 0; display: flex; justify-content: center; z-index: 40; padding: 0 16px; pointer-events: none; }
+    .dock { pointer-events: auto; display: flex; gap: 4px; padding: 5px; border-radius: 99px; width: 100%; max-width: 350px; }
+    .tab { flex: 1; text-align: center; padding: 10px; border-radius: 99px; font-size: 14px; font-weight: 600; color: var(--sub); cursor: pointer; }
+    .tab.active { background: var(--pill); color: var(--text); box-shadow: inset 0 1px 0 var(--rim-hi), 0 3px 10px rgba(0,0,0,0.12); }
+    .empty { text-align: center; padding: 48px 20px; color: var(--sub); }
   </style>
 </head>
 <body>
-  <!-- Невидимый SVG-фильтр оптического смещения (рефракция краёв линзы для браузеров с поддержкой SVG backdrop) -->
-  <svg width="0" height="0" style="position:absolute;pointer-events:none">
-    <defs>
-      <filter id="ios-refract" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
-        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.035" numOctaves="1" seed="3" result="lensMap"/>
-        <feDisplacementMap in="SourceGraphic" in2="lensMap" scale="11" xChannelSelector="R" yChannelSelector="G"/>
-      </filter>
-    </defs>
-  </svg>
-
-  <div class="ambient">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-  </div>
-
-  <div class="container">
-    <div class="topbar liquid-lens">
-      <div>
-        <h1>PS5 & Switch 2</h1>
-        <div id="updated" class="sub-time">Синхронизация...</div>
-      </div>
-      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Сменить тему">🌓</button>
+  <div class="wrap">
+    <div class="topbar lens">
+      <div><h1>PS5 & Switch 2</h1><div id="upd" class="sub">Синхронизация...</div></div>
+      <button class="btn" id="tBtn" onclick="toggleTheme()">🌓</button>
     </div>
-
-    <div id="feed"><div class="empty">Загрузка ленты...</div></div>
+    <div id="feed"><div class="empty">Загрузка...</div></div>
   </div>
-
   <div class="dock-wrap">
-    <div class="dock liquid-lens">
-      <div class="tab active" onclick="filterFeed('all', this)">Все</div>
-      <div class="tab" onclick="filterFeed('PS5', this)">PS5</div>
-      <div class="tab" onclick="filterFeed('Switch 2', this)">Switch 2</div>
+    <div class="dock lens">
+      <div class="tab active" onclick="flt('all',this)">Все</div>
+      <div class="tab" onclick="flt('PS5',this)">PS5</div>
+      <div class="tab" onclick="flt('Switch 2',this)">Switch 2</div>
     </div>
   </div>
-
   <script>
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
-    function applyTheme(theme) {
-      document.documentElement.setAttribute('data-theme', theme);
-      document.getElementById('themeBtn').innerText = theme === 'dark' ? '☀️' : '🌙';
-    }
-    applyTheme(localStorage.getItem('theme') || (prefersDark.matches ? 'dark' : 'light'));
-    prefersDark.addEventListener('change', e => {
-      if (!localStorage.getItem('theme')) applyTheme(e.matches ? 'dark' : 'light');
-    });
-    function toggleTheme() {
-      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      localStorage.setItem('theme', next);
-      applyTheme(next);
-    }
+    const mq = matchMedia('(prefers-color-scheme:dark)');
+    const setT = t => { document.documentElement.dataset.theme = t; tBtn.innerText = t === 'dark' ? '☀️' : '🌙'; };
+    setT(localStorage.getItem('t') || (mq.matches ? 'dark' : 'light'));
+    mq.onchange = e => { if (!localStorage.getItem('t')) setT(e.matches ? 'dark' : 'light'); };
+    const toggleTheme = () => { const n = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('t', n); setT(n); };
 
-    let allPosts = [];
-    async function loadFeed() {
+    let posts = [];
+    (async () => {
       try {
-        const res = await fetch('./feed.json?t=' + Date.now());
-        const data = await res.json();
-        allPosts = data.posts || [];
-        if (data.updatedAt) {
-          const d = new Date(data.updatedAt);
-          document.getElementById('updated').innerText = 'Обновлено в ' + d.toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit'});
-        }
-        render(allPosts);
+        const d = await (await fetch('./feed.json?t=' + Date.now())).json();
+        posts = d.posts || [];
+        if (d.updatedAt) upd.innerText = 'Обновлено в ' + new Date(d.updatedAt).toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit'});
+        render(posts);
         if (location.hash.startsWith('#post-')) {
-          const target = document.getElementById(location.hash.slice(1));
-          if (target) {
-            setTimeout(() => {
-              target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-              target.style.boxShadow = '0 0 0 2.5px var(--accent), var(--lens-shadow)';
-            }, 250);
-          }
+          const el = document.getElementById(location.hash.slice(1));
+          if (el) setTimeout(() => { el.scrollIntoView({behavior:'smooth', block:'center'}); el.style.outline = '2px solid var(--accent)'; }, 250);
         }
-      } catch {
-        document.getElementById('updated').innerText = 'Ожидает данных';
-        document.getElementById('feed').innerHTML = '<div class="empty">Запусти workflow в GitHub Actions для первого сбора новостей.</div>';
-      }
-    }
+      } catch { upd.innerText = 'Ожидает данных'; }
+    })();
 
-    function filterFeed(tag, el) {
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    const flt = (tag, el) => {
+      document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
       el.classList.add('active');
-      render(tag === 'all' ? allPosts : allPosts.filter(p => p.tag === tag));
-    }
+      render(tag === 'all' ? posts : posts.filter(p => p.tag === tag));
+    };
 
-    function render(posts) {
-      if (!posts.length) {
-        document.getElementById('feed').innerHTML = '<div class="empty">В этой вкладке пока пусто</div>';
-        return;
-      }
-      document.getElementById('feed').innerHTML = posts.map(p => `
-        <a id="post-${encodeURIComponent(p.id)}" class="card liquid-lens" href="${p.url}" target="_blank" rel="noopener">
-          <div class="card-head">
-            <div class="badge-icon">${p.tag === 'PS5' ? '🎮' : '🕹️'}</div>
-            <div>
-              <div class="source">${p.source}</div>
-              <div class="meta">${p.tag} · ${new Date(p.date).toLocaleDateString('ru-RU', {day:'numeric', month:'short'})}</div>
-            </div>
+    function render(list) {
+      feed.innerHTML = list.length ? list.map(p => `
+        <a id="post-${encodeURIComponent(p.id)}" class="card lens" href="${p.url}" target="_blank" rel="noopener">
+          <div class="head">
+            <div class="ico">${p.tag === 'PS5' ? '🎮' : '🕹️'}</div>
+            <div><div class="src">${p.source}</div><div class="sub">${p.tag} · ${new Date(p.date).toLocaleDateString('ru-RU',{day:'numeric',month:'short'})}</div></div>
           </div>
           <div class="body">${p.textRu}</div>
-          ${p.image ? `<div class="media-wrap"><img class="media" src="${p.image}" loading="lazy" onerror="this.parentElement.style.display='none'"></div>` : ''}
+          ${p.image ? `<img class="media" src="${p.image}" loading="lazy" onerror="this.style.display='none'">` : ''}
           <div class="cta">Открыть релиз / статью ↗</div>
-        </a>
-      `).join('');
+        </a>`).join('') : '<div class="empty">Пусто</div>';
     }
-    loadFeed();
   </script>
 </body>
 </html>
