@@ -2,10 +2,16 @@ const fs = require('fs');
 
 process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
 
+const URL_GH = 'https://api.github.com/repos/';
+const URL_RSS = 'https://wololo.net/feed/';
+const URL_NTFY = 'https://ntfy.sh/';
+const URL_AUTH = 'https://ngw.devices.sberbank.ru:9443/api/v2/oauth';
+const URL_CHAT = 'https://gigachat.devices.sberbank.ru/api/v1/chat/completions';
+
 const SOURCES = [
   { name: 'Switch 2: kaiHEN', tag: 'Switch 2', type: 'github', repo: 'ouncebrew/kaiHEN', img: 'https://opengraph.githubassets.com/1/ouncebrew/kaiHEN' },
   { name: 'PS5: etaHEN', tag: 'PS5', type: 'github', repo: 'LightningMods/etaHEN', img: 'https://opengraph.githubassets.com/1/LightningMods/etaHEN' },
-  { name: 'Wololo Scene', tag: 'PS5', type: 'rss', url: 'https://wololo.net/feed/' }
+  { name: 'Wololo Scene', tag: 'PS5', type: 'rss', url: URL_RSS }
 ];
 
 async function run() {
@@ -20,13 +26,13 @@ async function run() {
   for (const src of SOURCES) {
     try {
       if (src.type === 'github') {
-        const res = await fetch(`https://api.github.com/repos/${src.repo}/releases?per_page=3`, {
+        const res = await fetch(URL_GH + src.repo + '/releases?per_page=3', {
           headers: { 'User-Agent': 'JB-Liquid-Feed' }
         });
         const releases = await res.json();
         if (Array.isArray(releases)) {
           for (const rel of releases) {
-            const id = `gh_${src.repo}_${rel.id}`;
+            const id = 'gh_' + src.repo + '_' + rel.id;
             if (!seenIds.has(id)) {
               freshItems.push({
                 id, tag: src.tag, source: src.name,
@@ -47,7 +53,7 @@ async function run() {
           const link = (block.match(/<link>(.*?)<\/link>/) || [])[1] || '';
           const imgMatch = block.match(/<img[^>]+src="([^">]+)"/);
           if (/ps5|14\.2|14\.1|switch\s?2|23\.5|kaihen|ns2jb|gta/i.test(title)) {
-            const id = `rss_${link}`;
+            const id = 'rss_' + link;
             if (!seenIds.has(id)) {
               const isSw2 = /switch\s?2|23\.5|kaihen|ns2jb/i.test(title);
               freshItems.push({
@@ -75,6 +81,18 @@ async function run() {
     delete item.raw;
   }
 
+  if (process.env.NTFY_TOPIC) {
+    await fetch(URL_NTFY + process.env.NTFY_TOPIC, {
+      method: 'POST',
+      headers: {
+        'Title': `${freshItems[0].source} (${freshItems.length})`,
+        'Click': freshItems[0].url,
+        'Tags': 'video_game'
+      },
+      body: freshItems[0].textRu
+    });
+  }
+
   feed.updatedAt = new Date().toISOString();
   feed.posts = [...freshItems, ...feed.posts].slice(0, 50);
   fs.writeFileSync('feed.json', JSON.stringify(feed, null, 2));
@@ -83,13 +101,13 @@ async function run() {
 
 async function translateToTweet(item, authKey) {
   try {
-    const tokenRes = await fetch('https://ngw.devices.sberbank.ru:9443/api/v2/oauth', {
+    const tokenRes = await fetch(URL_AUTH, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/x-www-form-urlencoded',
         'Accept': 'application/json',
         'RqUID': crypto.randomUUID(),
-        'Authorization': `Basic ${authKey}`
+        'Authorization': 'Basic ' + authKey
       },
       body: 'scope=GIGACHAT_API_PERS'
     });
@@ -97,11 +115,11 @@ async function translateToTweet(item, authKey) {
 
     const prompt = `Напиши короткий пост для новостной ленты в стиле Twitter (до 240 символов) на русском языке по этому релизу взлома консолей. Укажи версию прошивки и суть изменения без воды и хэштегов:\n\nЗаголовок: ${item.title}\nОписание: ${item.raw}`;
 
-    const chatRes = await fetch('https://gigachat.devices.sberbank.ru/api/v1/chat/completions', {
+    const chatRes = await fetch(URL_CHAT, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${access_token}`
+        'Authorization': 'Bearer ' + access_token
       },
       body: JSON.stringify({
         model: 'GigaChat',
