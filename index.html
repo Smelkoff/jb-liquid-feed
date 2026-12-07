@@ -6,95 +6,103 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-  <title>JB Lens</title>
+  <title>JB Feed</title>
   <style>
     :root {
-      --bg: #f2f5fb;
-      --grid: rgba(0, 90, 210, 0.08);
-      --orb1: rgba(0, 130, 255, 0.45);
-      --orb2: rgba(185, 75, 255, 0.38);
-      --glass: rgba(255, 255, 255, 0.14);
-      --rim-hi: rgba(255, 255, 255, 0.98);
-      --rim-lo: rgba(255, 255, 255, 0.25);
-      --chroma-a: rgba(0, 180, 255, 0.35);
-      --chroma-b: rgba(255, 60, 180, 0.28);
-      --text: #0a0c10;
-      --sub: #525866;
+      --bg: #eef2f9;
+      --orb1: rgba(56, 152, 255, 0.36);
+      --orb2: rgba(175, 110, 255, 0.30);
+      --orb3: rgba(0, 210, 190, 0.25);
+      --glass: linear-gradient(145deg, rgba(255,255,255,0.74) 0%, rgba(255,255,255,0.44) 100%);
+      --glass-bar: rgba(255, 255, 255, 0.65);
+      --rim-hi: rgba(255, 255, 255, 0.95);
+      --rim-lo: rgba(255, 255, 255, 0.35);
+      --shadow: 0 12px 32px -6px rgba(20, 35, 70, 0.12), inset 0 1.5px 1px var(--rim-hi);
+      --text: #0c0e12;
+      --sub: #5a606e;
       --accent: #007aff;
-      --pill: rgba(255, 255, 255, 0.78);
+      --pill: rgba(255, 255, 255, 0.92);
     }
     [data-theme="dark"] {
-      --bg: #030407;
-      --grid: rgba(90, 165, 255, 0.10);
-      --orb1: rgba(10, 115, 255, 0.42);
-      --orb2: rgba(155, 50, 240, 0.34);
-      --glass: rgba(20, 24, 34, 0.18);
-      --rim-hi: rgba(255, 255, 255, 0.55);
-      --rim-lo: rgba(255, 255, 255, 0.08);
-      --chroma-a: rgba(40, 200, 255, 0.32);
-      --chroma-b: rgba(230, 70, 255, 0.26);
-      --text: #f5f7fc;
-      --sub: #8e96a8;
+      --bg: #050608;
+      --orb1: rgba(18, 95, 220, 0.35);
+      --orb2: rgba(120, 45, 210, 0.28);
+      --orb3: rgba(10, 155, 145, 0.22);
+      --glass: linear-gradient(145deg, rgba(44, 48, 62, 0.56) 0%, rgba(18, 20, 26, 0.46) 100%);
+      --glass-bar: rgba(24, 26, 34, 0.68);
+      --rim-hi: rgba(255, 255, 255, 0.26);
+      --rim-lo: rgba(255, 255, 255, 0.06);
+      --shadow: 0 16px 40px -6px rgba(0, 0, 0, 0.65), inset 0 1px 0.5px var(--rim-hi);
+      --text: #f5f7fa;
+      --sub: #8e95a5;
       --accent: #0a84ff;
       --pill: rgba(255, 255, 255, 0.16);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
-      margin: 0; min-height: 100vh; color: var(--text);
+      margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
-      padding: calc(env(safe-area-inset-top) + 12px) 15px 96px;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 15% 12%, var(--orb1), transparent 44%),
-        radial-gradient(circle at 85% 45%, var(--orb2), transparent 48%),
-        linear-gradient(var(--grid) 1px, transparent 1px),
-        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 24px 24px, 24px 24px;
-      background-attachment: fixed;
+      padding: calc(env(safe-area-inset-top) + 12px) 16px 96px;
+      overflow-x: hidden; transition: background 0.4s ease, color 0.3s ease;
     }
-    .wrap { max-width: 560px; margin: 0 auto; }
-
-    /* Чистая линза без мыла в центре + оптическое преломление по кромке */
-    .lens {
-      position: relative;
-      background: var(--glass);
-      backdrop-filter: blur(0px) saturate(140%) contrast(106%);
-      -webkit-backdrop-filter: blur(0px) saturate(140%) contrast(106%);
-      border-radius: 28px;
-      box-shadow:
-        0 14px 34px -8px rgba(0, 0, 0, 0.18),
-        inset 0 1.5px 0 var(--rim-hi),
-        inset 0 -1.5px 0 var(--rim-lo),
-        inset 2px 0 4px var(--chroma-a),
-        inset -2px 0 4px var(--chroma-b);
+    @keyframes iosLaunch {
+      0% { opacity: 0; transform: scale(0.95) translateY(12px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
     }
-    /* Внутренняя преломляющая кромка толщиной 5px по периметру */
-    .lens::after {
-      content: "";
-      position: absolute; inset: 0; border-radius: inherit; padding: 5px;
-      backdrop-filter: blur(1.5px) saturate(240%) contrast(145%);
-      -webkit-backdrop-filter: blur(1.5px) saturate(240%) contrast(145%);
-      background: linear-gradient(135deg, var(--rim-hi), transparent 35%, transparent 65%, var(--rim-hi));
+    @keyframes cardAppear {
+      0% { opacity: 0; transform: translateY(14px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .ambient { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+    .orb { position: absolute; border-radius: 50%; filter: blur(72px); animation: float 16s ease-in-out infinite alternate; }
+    .orb-1 { width: 320px; height: 320px; top: -60px; left: -60px; background: var(--orb1); }
+    .orb-2 { width: 280px; height: 280px; top: 38%; right: -80px; background: var(--orb2); animation-delay: -5s; }
+    .orb-3 { width: 300px; height: 300px; bottom: -40px; left: 10%; background: var(--orb3); animation-delay: -10s; }
+    @keyframes float { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(22px,28px) scale(1.07); } }
+    .container { max-width: 560px; margin: 0 auto; animation: iosLaunch 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .smoky {
+      position: relative; background: var(--glass);
+      backdrop-filter: blur(32px) saturate(195%); -webkit-backdrop-filter: blur(32px) saturate(195%);
+      box-shadow: var(--shadow); border-radius: 28px;
+    }
+    .smoky::before {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+      background: linear-gradient(145deg, var(--rim-hi), var(--rim-lo) 50%, var(--rim-hi));
       -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      pointer-events: none;
+      -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
     }
-
     .topbar {
       position: sticky; top: calc(env(safe-area-inset-top) + 8px); z-index: 30;
       padding: 11px 16px; margin-bottom: 16px; border-radius: 99px;
-      display: flex; justify-content: space-between; align-items: center;
+      background: var(--glass-bar); display: flex; justify-content: space-between; align-items: center;
     }
     .topbar h1 { font-size: 18px; font-weight: 700; margin: 0; letter-spacing: -0.4px; }
     .sub { font-size: 12px; color: var(--sub); }
-    .btn {
+    .gear-btn {
       width: 36px; height: 36px; border-radius: 50%; border: none;
-      background: var(--pill); color: var(--text); font-size: 16px; cursor: pointer;
-      box-shadow: inset 0 1px 0 var(--rim-hi), 0 2px 8px rgba(0,0,0,0.1);
+      background: var(--pill); color: var(--text); font-size: 17px; cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08), inset 0 1px 0 var(--rim-hi);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-
-    .card { display: block; text-decoration: none; color: inherit; padding: 17px; margin-bottom: 15px; transition: transform 0.2s; }
+    .gear-btn.open { transform: rotate(90deg) scale(0.94); }
+    .popover {
+      position: absolute; top: 58px; right: 0; width: 210px; padding: 8px;
+      border-radius: 22px; background: var(--glass-bar);
+      opacity: 0; transform: translateY(-8px) scale(0.94); pointer-events: none;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .popover.show { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+    .pop-item {
+      width: 100%; border: none; background: transparent; color: var(--text);
+      padding: 11px 12px; border-radius: 14px; font-size: 14px; font-weight: 600;
+      display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+    }
+    .pop-item:active { background: var(--pill); }
+    .card {
+      display: block; text-decoration: none; color: inherit; padding: 17px; margin-bottom: 15px;
+      opacity: 0; animation: cardAppear 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transition: transform 0.2s ease;
+    }
     .card:active { transform: scale(0.98); }
     .head { display: flex; align-items: center; gap: 11px; margin-bottom: 10px; }
     .ico {
@@ -105,67 +113,121 @@
     .body { font-size: 15px; line-height: 1.48; white-space: pre-line; margin-bottom: 11px; }
     .media { width: 100%; max-height: 230px; object-fit: cover; border-radius: 17px; display: block; margin-bottom: 10px; }
     .cta { font-size: 13px; font-weight: 600; color: var(--accent); }
-
     .dock-wrap { position: fixed; bottom: calc(env(safe-area-inset-bottom) + 14px); left: 0; right: 0; display: flex; justify-content: center; z-index: 40; padding: 0 16px; pointer-events: none; }
-    .dock { pointer-events: auto; display: flex; gap: 4px; padding: 5px; border-radius: 99px; width: 100%; max-width: 350px; }
-    .tab { flex: 1; text-align: center; padding: 10px; border-radius: 99px; font-size: 14px; font-weight: 600; color: var(--sub); cursor: pointer; }
-    .tab.active { background: var(--pill); color: var(--text); box-shadow: inset 0 1px 0 var(--rim-hi), 0 3px 10px rgba(0,0,0,0.12); }
+    .dock {
+      pointer-events: auto; position: relative; display: flex; padding: 5px;
+      border-radius: 99px; background: var(--glass-bar); width: 100%; max-width: 350px;
+    }
+    .indicator {
+      position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc((100% - 10px) / 3);
+      border-radius: 99px; background: var(--pill);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12), inset 0 1px 0 var(--rim-hi);
+      transition: transform 0.38s cubic-bezier(0.32, 1.28, 0.45, 1);
+      z-index: 1;
+    }
+    .tab {
+      position: relative; z-index: 2; flex: 1; text-align: center; padding: 10px;
+      font-size: 14px; font-weight: 600; color: var(--sub); cursor: pointer; transition: color 0.25s ease;
+    }
+    .tab.active { color: var(--text); }
     .empty { text-align: center; padding: 48px 20px; color: var(--sub); }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="topbar lens">
+  <div class="ambient"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
+  <div class="container">
+    <div class="topbar smoky">
       <div><h1>PS5 & Switch 2</h1><div id="upd" class="sub">Синхронизация...</div></div>
-      <button class="btn" id="tBtn" onclick="toggleTheme()">🌓</button>
+      <button class="gear-btn" id="gearBtn" onclick="toggleMenu(event)" aria-label="Настройки">⚙️</button>
+      <div class="popover smoky" id="menu">
+        <button class="pop-item" onclick="toggleTheme()">
+          <span id="themeLabel">Тёмная тема</span>
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
     </div>
-    <div id="feed"><div class="empty">Загрузка...</div></div>
+    <div id="feed"><div class="empty">Загрузка ленты...</div></div>
   </div>
   <div class="dock-wrap">
-    <div class="dock lens">
-      <div class="tab active" onclick="flt('all',this)">Все</div>
-      <div class="tab" onclick="flt('PS5',this)">PS5</div>
-      <div class="tab" onclick="flt('Switch 2',this)">Switch 2</div>
+    <div class="dock smoky">
+      <div class="indicator" id="pill"></div>
+      <div class="tab active" onclick="flt('all', 0, this)">Все</div>
+      <div class="tab" onclick="flt('PS5', 1, this)">PS5</div>
+      <div class="tab" onclick="flt('Switch 2', 2, this)">Switch 2</div>
     </div>
   </div>
   <script>
     const mq = matchMedia('(prefers-color-scheme:dark)');
-    const setT = t => { document.documentElement.dataset.theme = t; tBtn.innerText = t === 'dark' ? '☀️' : '🌙'; };
+    function setT(t) {
+      document.documentElement.dataset.theme = t;
+      document.getElementById('themeLabel').innerText = t === 'dark' ? 'Светлая тема' : 'Тёмная тема';
+      document.getElementById('themeIcon').innerText = t === 'dark' ? '☀️' : '🌙';
+    }
     setT(localStorage.getItem('t') || (mq.matches ? 'dark' : 'light'));
     mq.onchange = e => { if (!localStorage.getItem('t')) setT(e.matches ? 'dark' : 'light'); };
-    const toggleTheme = () => { const n = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('t', n); setT(n); };
-
+    function toggleTheme() {
+      const n = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('t', n);
+      setT(n);
+      toggleMenu();
+    }
+    function toggleMenu(e) {
+      if (e) e.stopPropagation();
+      document.getElementById('menu').classList.toggle('show');
+      document.getElementById('gearBtn').classList.toggle('open');
+    }
+    document.addEventListener('click', () => {
+      document.getElementById('menu').classList.remove('show');
+      document.getElementById('gearBtn').classList.remove('open');
+    });
     let posts = [];
     (async () => {
       try {
         const d = await (await fetch('./feed.json?t=' + Date.now())).json();
         posts = d.posts || [];
-        if (d.updatedAt) upd.innerText = 'Обновлено в ' + new Date(d.updatedAt).toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit'});
+        if (d.updatedAt) {
+          document.getElementById('upd').innerText = 'Обновлено в ' + new Date(d.updatedAt).toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit'});
+        }
         render(posts);
         if (location.hash.startsWith('#post-')) {
           const el = document.getElementById(location.hash.slice(1));
-          if (el) setTimeout(() => { el.scrollIntoView({behavior:'smooth', block:'center'}); el.style.outline = '2px solid var(--accent)'; }, 250);
+          if (el) {
+            setTimeout(() => {
+              el.scrollIntoView({behavior:'smooth', block:'center'});
+              el.style.outline = '2px solid var(--accent)';
+            }, 300);
+          }
         }
-      } catch { upd.innerText = 'Ожидает данных'; }
+      } catch {
+        document.getElementById('upd').innerText = 'Ожидает данных';
+      }
     })();
-
-    const flt = (tag, el) => {
+    function flt(tag, idx, el) {
       document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
       el.classList.add('active');
+      document.getElementById('pill').style.transform = `translateX(${idx * 100}%)`;
       render(tag === 'all' ? posts : posts.filter(p => p.tag === tag));
-    };
-
+    }
     function render(list) {
-      feed.innerHTML = list.length ? list.map(p => `
-        <a id="post-${encodeURIComponent(p.id)}" class="card lens" href="${p.url}" target="_blank" rel="noopener">
+      const box = document.getElementById('feed');
+      if (!list.length) {
+        box.innerHTML = '<div class="empty">В этой вкладке пока пусто</div>';
+        return;
+      }
+      box.innerHTML = list.map((p, i) => `
+        <a id="post-${encodeURIComponent(p.id)}" class="card smoky" style="animation-delay:${Math.min(i * 45, 300)}ms" href="${p.url}" target="_blank" rel="noopener">
           <div class="head">
             <div class="ico">${p.tag === 'PS5' ? '🎮' : '🕹️'}</div>
-            <div><div class="src">${p.source}</div><div class="sub">${p.tag} · ${new Date(p.date).toLocaleDateString('ru-RU',{day:'numeric',month:'short'})}</div></div>
+            <div>
+              <div class="src">${p.source}</div>
+              <div class="sub">${p.tag} · ${new Date(p.date).toLocaleDateString('ru-RU', {day:'numeric', month:'short'})}</div>
+            </div>
           </div>
           <div class="body">${p.textRu}</div>
           ${p.image ? `<img class="media" src="${p.image}" loading="lazy" onerror="this.style.display='none'">` : ''}
           <div class="cta">Открыть релиз / статью ↗</div>
-        </a>`).join('') : '<div class="empty">Пусто</div>';
+        </a>
+      `).join('');
     }
   </script>
 </body>
