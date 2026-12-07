@@ -29,11 +29,19 @@ async function run() {
   const seenIds = new Set((feed.posts || []).map(p => p.id));
   const freshItems = [];
 
+  const ghHeaders = {
+    'User-Agent': 'JB-Liquid-Feed',
+    'Accept': 'application/vnd.github+json'
+  };
+  if (process.env.GITHUB_TOKEN) {
+    ghHeaders['Authorization'] = 'Bearer ' + process.env.GITHUB_TOKEN;
+  }
+
   for (const src of SOURCES) {
     try {
       if (src.type === 'github') {
         const res = await fetch(URL_GH + src.repo + '/releases?per_page=3', {
-          headers: { 'User-Agent': 'JB-Liquid-Feed' }
+          headers: ghHeaders
         });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const releases = await res.json();
@@ -55,7 +63,9 @@ async function run() {
           }
         }
       } else if (src.type === 'rss') {
-        const res = await fetch(src.url);
+        const res = await fetch(src.url, {
+          headers: { 'User-Agent': 'Mozilla/5.0' }
+        });
         const xml = await res.text();
         const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0, 10);
         for (const [, block] of items) {
