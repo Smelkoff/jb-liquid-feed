@@ -5,56 +5,64 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-  <link rel="icon" type="image/png" href="./apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <title>JB Liquid</title>
   <style>
     :root {
-      --bg-base: #eef3fb;
-      --grid-color: rgba(15, 25, 45, 0.05);
-      --orb-1: rgba(0, 122, 255, 0.45);
-      --orb-2: rgba(175, 82, 222, 0.38);
-      --orb-3: rgba(0, 199, 190, 0.38);
-      --glass-fill: linear-gradient(135deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.06) 50%, rgba(255,255,255,0.18) 100%);
-      --glass-bar: rgba(255, 255, 255, 0.16);
-      --rim-top: rgba(255, 255, 255, 0.96);
-      --rim-bot: rgba(255, 255, 255, 0.25);
-      --refract-cyan: rgba(0, 180, 255, 0.28);
-      --refract-pink: rgba(255, 60, 160, 0.22);
-      --shadow-lens:
-        0 14px 34px -6px rgba(15, 25, 50, 0.14),
-        inset 0 1.5px 1px var(--rim-top),
-        inset 0 -1.5px 1.5px var(--rim-bot),
-        inset 2px 0 3px var(--refract-cyan),
-        inset -2px 0 3px var(--refract-pink);
-      --text-main: #0a0c10;
-      --text-sec: #484f5e;
+      --bg-base: #f2f5fb;
+      --grid-color: rgba(15, 25, 50, 0.045);
+      --orb-1: rgba(0, 132, 255, 0.32);
+      --orb-2: rgba(168, 85, 247, 0.25);
+      --orb-3: rgba(6, 182, 212, 0.24);
+
+      /* Чистое преломляющее стекло (как в Safari / Telegram на iOS) */
+      --glass-card: rgba(255, 255, 255, 0.14);
+      --glass-bar: rgba(255, 255, 255, 0.18);
+      --rim-top: rgba(255, 255, 255, 0.98);
+      --rim-bottom: rgba(255, 255, 255, 0.55);
+      --rim-edge: rgba(120, 160, 255, 0.35);
+
+      /* Эффект преломления линзы по периметру */
+      --lens-shadow:
+        0 14px 34px -6px rgba(15, 25, 55, 0.14),
+        0 2px 6px rgba(15, 25, 55, 0.05),
+        inset 0 2px 2px var(--rim-top),
+        inset 0 -2px 3px var(--rim-bottom),
+        inset 3px 0 4px rgba(0, 170, 255, 0.24),
+        inset -3px 0 4px rgba(255, 70, 180, 0.20),
+        inset 0 0 14px rgba(255, 255, 255, 0.32);
+
+      --text-main: #0b0d12;
+      --text-sec: #525866;
       --accent: #007aff;
-      --pill-active: rgba(255, 255, 255, 0.52);
+      --pill-active: rgba(255, 255, 255, 0.86);
     }
 
     [data-theme="dark"] {
-      --bg-base: #040508;
+      --bg-base: #000000;
       --grid-color: rgba(255, 255, 255, 0.045);
-      --orb-1: rgba(10, 110, 255, 0.42);
-      --orb-2: rgba(150, 50, 240, 0.35);
-      --orb-3: rgba(0, 185, 175, 0.30);
-      --glass-fill: linear-gradient(135deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.02) 50%, rgba(255,255,255,0.07) 100%);
-      --glass-bar: rgba(20, 24, 34, 0.22);
+      --orb-1: rgba(10, 110, 255, 0.35);
+      --orb-2: rgba(140, 50, 235, 0.28);
+      --orb-3: rgba(0, 195, 180, 0.22);
+
+      --glass-card: rgba(28, 30, 38, 0.22);
+      --glass-bar: rgba(24, 26, 34, 0.28);
       --rim-top: rgba(255, 255, 255, 0.42);
-      --rim-bot: rgba(255, 255, 255, 0.08);
-      --refract-cyan: rgba(50, 190, 255, 0.26);
-      --refract-pink: rgba(210, 80, 255, 0.22);
-      --shadow-lens:
-        0 18px 42px -8px rgba(0, 0, 0, 0.75),
-        inset 0 1px 1px var(--rim-top),
-        inset 0 -1px 1.5px var(--rim-bot),
-        inset 2px 0 4px var(--refract-cyan),
-        inset -2px 0 4px var(--refract-pink);
-      --text-main: #f6f8fc;
-      --text-sec: #9aa2b2;
-      --accent: #2997ff;
-      --pill-active: rgba(255, 255, 255, 0.16);
+      --rim-bottom: rgba(255, 255, 255, 0.14);
+      --rim-edge: rgba(120, 180, 255, 0.25);
+
+      --lens-shadow:
+        0 18px 42px -6px rgba(0, 0, 0, 0.85),
+        inset 0 1.5px 1.5px var(--rim-top),
+        inset 0 -1.5px 2px var(--rim-bottom),
+        inset 3px 0 5px rgba(0, 170, 255, 0.26),
+        inset -3px 0 5px rgba(255, 65, 175, 0.22),
+        inset 0 0 16px rgba(255, 255, 255, 0.06);
+
+      --text-main: #f5f7fa;
+      --text-sec: #8e95a5;
+      --accent: #0a84ff;
+      --pill-active: rgba(255, 255, 255, 0.18);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -66,10 +74,11 @@
       background-image:
         linear-gradient(var(--grid-color) 1px, transparent 1px),
         linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
-      background-size: 32px 32px;
+      background-size: 26px 26px;
+      background-attachment: fixed;
       color: var(--text-main);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif;
-      padding: calc(env(safe-area-inset-top) + 12px) 16px 96px;
+      padding: calc(env(safe-area-inset-top) + 12px) 16px 104px;
       overflow-x: hidden;
       transition: background-color 0.4s ease, color 0.3s ease;
     }
@@ -78,67 +87,81 @@
       position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
     }
     .orb {
-      position: absolute; border-radius: 50%; filter: blur(48px);
-      animation: float 14s ease-in-out infinite alternate;
+      position: absolute; border-radius: 50%; filter: blur(68px);
+      animation: float 16s ease-in-out infinite alternate;
     }
-    .orb-1 { width: 300px; height: 300px; top: -40px; left: -50px; background: var(--orb-1); }
-    .orb-2 { width: 270px; height: 270px; top: 36%; right: -70px; background: var(--orb-2); animation-delay: -5s; }
-    .orb-3 { width: 290px; height: 290px; bottom: -30px; left: 8%; background: var(--orb-3); animation-delay: -9s; }
+    .orb-1 { width: 320px; height: 320px; top: -40px; left: -50px; background: var(--orb-1); }
+    .orb-2 { width: 290px; height: 290px; top: 38%; right: -70px; background: var(--orb-2); animation-delay: -5s; }
+    .orb-3 { width: 310px; height: 310px; bottom: -30px; left: 8%; background: var(--orb-3); animation-delay: -10s; }
 
     @keyframes float {
       0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(26px, 30px) scale(1.06); }
+      100% { transform: translate(22px, 30px) scale(1.08); }
     }
 
     .container { max-width: 580px; margin: 0 auto; }
 
-    /* Чистый преломляющий хрусталь без мутного мыла */
-    .crystal-glass {
+    /* Линзовое стекло с рефракцией (SVG-фильтр смещения + минимум блюра) */
+    .liquid-lens {
       position: relative;
-      background: var(--glass-fill);
-      backdrop-filter: blur(2.5px) saturate(240%) contrast(112%);
-      -webkit-backdrop-filter: blur(2.5px) saturate(240%) contrast(112%);
-      box-shadow: var(--shadow-lens);
+      background: var(--glass-card);
+      backdrop-filter: url(#ios-refract) blur(1.2px) saturate(185%) contrast(106%);
+      -webkit-backdrop-filter: blur(1.5px) saturate(185%) contrast(106%);
+      box-shadow: var(--lens-shadow);
       border-radius: 28px;
       overflow: hidden;
     }
 
-    /* Оптическая фаска по краям линзы (имитация преломления по периметру) */
-    .crystal-glass::before {
+    /* Оптическая кромка преломления вдоль периметра (как у бара Safari и Telegram) */
+    .liquid-lens::before {
       content: "";
-      position: absolute; inset: 0; border-radius: inherit; padding: 1.25px;
-      background: linear-gradient(135deg, var(--rim-top), var(--refract-cyan) 35%, var(--rim-bot) 65%, var(--rim-top));
+      position: absolute; inset: 0; border-radius: inherit; padding: 1.5px;
+      background: linear-gradient(
+        135deg,
+        var(--rim-top) 0%,
+        rgba(0, 190, 255, 0.45) 28%,
+        var(--rim-edge) 50%,
+        rgba(255, 80, 185, 0.40) 75%,
+        var(--rim-top) 100%
+      );
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
       pointer-events: none;
+      z-index: 2;
     }
 
-    /* Внутренний дугообразный блик на поверхности капли */
-    .crystal-glass::after {
+    /* Внутренний блик выпуклой стеклянной капли */
+    .liquid-lens::after {
       content: "";
-      position: absolute; top: 0; left: 8%; right: 8%; height: 42%;
-      background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.32) 0%, rgba(255,255,255,0) 75%);
+      position: absolute; left: 10px; right: 10px; top: 1px; height: 14px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0) 100%);
       pointer-events: none;
+      z-index: 2;
+    }
+    [data-theme="dark"] .liquid-lens::after {
+      background: linear-gradient(180deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 100%);
     }
 
     .topbar {
       position: sticky; top: calc(env(safe-area-inset-top) + 8px); z-index: 30;
-      padding: 12px 18px;
+      padding: 11px 18px;
       margin-bottom: 16px;
       display: flex; justify-content: space-between; align-items: center;
       border-radius: 99px;
       background: var(--glass-bar);
     }
     .topbar h1 { font-size: 18px; font-weight: 700; margin: 0; letter-spacing: -0.4px; }
-    .sub-time { font-size: 12px; color: var(--text-sec); margin-top: 1px; font-weight: 500; }
+    .sub-time { font-size: 12px; color: var(--text-sec); margin-top: 1px; }
 
     .icon-btn {
       width: 36px; height: 36px; border-radius: 50%; border: none;
       background: var(--pill-active); color: var(--text-main);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08), inset 0 1px 0 var(--rim-top);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.10), inset 0 1px 0 var(--rim-top);
       font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center;
       transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative; z-index: 3;
     }
     .icon-btn:active { transform: scale(0.88); }
 
@@ -150,29 +173,32 @@
     }
     .card:active { transform: scale(0.975); }
 
-    .card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; position: relative; z-index: 1; }
     .badge-icon {
       width: 40px; height: 40px; border-radius: 14px;
       background: var(--pill-active);
-      box-shadow: inset 0 1px 0 var(--rim-top), 0 4px 12px rgba(0,0,0,0.06);
+      box-shadow: inset 0 1px 0 var(--rim-top), 0 4px 12px rgba(0,0,0,0.08);
       display: flex; align-items: center; justify-content: center; font-size: 19px; flex-shrink: 0;
     }
-    .source { font-weight: 700; font-size: 15px; letter-spacing: -0.2px; }
-    .meta { font-size: 12px; color: var(--text-sec); margin-top: 2px; font-weight: 500; }
+    .source { font-weight: 600; font-size: 15px; letter-spacing: -0.2px; }
+    .meta { font-size: 12px; color: var(--text-sec); margin-top: 2px; }
 
-    .body { font-size: 15px; line-height: 1.5; letter-spacing: -0.15px; white-space: pre-line; margin-bottom: 12px; font-weight: 450; }
+    .body { font-size: 15px; line-height: 1.5; letter-spacing: -0.15px; white-space: pre-line; margin-bottom: 12px; position: relative; z-index: 1; }
 
     .media-wrap {
       border-radius: 18px; overflow: hidden; margin-bottom: 12px;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.14), inset 0 0 0 1px var(--rim-bot);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.14), inset 0 0 0 1px var(--rim-bottom);
+      position: relative; z-index: 1;
     }
     .media { width: 100%; max-height: 230px; object-fit: cover; display: block; }
 
     .cta {
       display: inline-flex; align-items: center; gap: 4px;
       font-size: 13px; font-weight: 600; color: var(--accent);
+      position: relative; z-index: 1;
     }
 
+    /* Плавающий нижний бар в стиле Safari / Telegram на iOS */
     .dock-wrap {
       position: fixed; bottom: calc(env(safe-area-inset-bottom) + 14px); left: 0; right: 0;
       display: flex; justify-content: center; z-index: 40; pointer-events: none; padding: 0 16px;
@@ -188,17 +214,28 @@
       flex: 1; text-align: center; padding: 10px 14px; border-radius: 99px;
       font-size: 14px; font-weight: 600; color: var(--text-sec); cursor: pointer;
       transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative; z-index: 3;
     }
     .tab.active {
       background: var(--pill-active);
       color: var(--text-main);
-      box-shadow: 0 4px 14px rgba(0,0,0,0.12), inset 0 1px 0 var(--rim-top);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.14), inset 0 1px 0 var(--rim-top);
     }
 
     .empty { text-align: center; padding: 48px 20px; color: var(--text-sec); font-size: 15px; }
   </style>
 </head>
 <body>
+  <!-- Невидимый SVG-фильтр оптического смещения (рефракция краёв линзы для браузеров с поддержкой SVG backdrop) -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none">
+    <defs>
+      <filter id="ios-refract" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.035" numOctaves="1" seed="3" result="lensMap"/>
+        <feDisplacementMap in="SourceGraphic" in2="lensMap" scale="11" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+
   <div class="ambient">
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
@@ -206,7 +243,7 @@
   </div>
 
   <div class="container">
-    <div class="topbar crystal-glass">
+    <div class="topbar liquid-lens">
       <div>
         <h1>PS5 & Switch 2</h1>
         <div id="updated" class="sub-time">Синхронизация...</div>
@@ -218,7 +255,7 @@
   </div>
 
   <div class="dock-wrap">
-    <div class="dock crystal-glass">
+    <div class="dock liquid-lens">
       <div class="tab active" onclick="filterFeed('all', this)">Все</div>
       <div class="tab" onclick="filterFeed('PS5', this)">PS5</div>
       <div class="tab" onclick="filterFeed('Switch 2', this)">Switch 2</div>
@@ -257,7 +294,7 @@
           if (target) {
             setTimeout(() => {
               target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-              target.style.boxShadow = '0 0 0 2px var(--accent), var(--shadow-lens)';
+              target.style.boxShadow = '0 0 0 2.5px var(--accent), var(--lens-shadow)';
             }, 250);
           }
         }
@@ -279,7 +316,7 @@
         return;
       }
       document.getElementById('feed').innerHTML = posts.map(p => `
-        <a id="post-${encodeURIComponent(p.id)}" class="card crystal-glass" href="${p.url}" target="_blank" rel="noopener">
+        <a id="post-${encodeURIComponent(p.id)}" class="card liquid-lens" href="${p.url}" target="_blank" rel="noopener">
           <div class="card-head">
             <div class="badge-icon">${p.tag === 'PS5' ? '🎮' : '🕹️'}</div>
             <div>
