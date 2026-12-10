@@ -12,7 +12,10 @@ const URL_CHAT = proto + 'gigachat.devices.' + 'sberbank' + '.ru/api/v1/chat/com
 
 const SOURCES = [
   { name: 'Switch 2: kaiHEN', tag: 'Switch 2', type: 'github', repo: 'ouncebrew/kaiHEN', img: URL_IMG + 'ouncebrew/kaiHEN' },
+  { name: 'Switch: Atmosphere', tag: 'Switch 2', type: 'github', repo: 'Atmosphere-NX/Atmosphere', img: URL_IMG + 'Atmosphere-NX/Atmosphere' },
   { name: 'PS5: etaHEN', tag: 'PS5', type: 'github', repo: 'LightningMods/etaHEN', img: URL_IMG + 'LightningMods/etaHEN' },
+  { name: 'PS5: Payload SDK', tag: 'PS5', type: 'github', repo: 'ps5-payload-dev/sdk', img: URL_IMG + 'ps5-payload-dev/sdk' },
+  { name: 'PS5: kstuff', tag: 'PS5', type: 'github', repo: 'sleirsgoevy/ps4jb2', img: URL_IMG + 'sleirsgoevy/ps4jb2' },
   { name: 'Wololo Scene', tag: 'PS5', type: 'rss', url: URL_RSS }
 ];
 
@@ -40,10 +43,13 @@ async function run() {
   for (const src of SOURCES) {
     try {
       if (src.type === 'github') {
-        const res = await fetch(URL_GH + src.repo + '/releases?per_page=3', {
+        const res = await fetch(URL_GH + src.repo + '/releases?per_page=2', {
           headers: ghHeaders
         });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
+        if (!res.ok) {
+          console.log('Пропуск источника:', src.name, res.status);
+          continue;
+        }
         const releases = await res.json();
         if (Array.isArray(releases)) {
           for (const rel of releases) {
@@ -67,15 +73,15 @@ async function run() {
           headers: { 'User-Agent': 'Mozilla/5.0' }
         });
         const xml = await res.text();
-        const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0, 10);
+        const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0, 15);
         for (const [, block] of items) {
           const title = (block.match(/<title><!\[CDATA\[(.*?)\]\]><\/title>/) || [])[1] || '';
           const link = (block.match(/<link>(.*?)<\/link>/) || [])[1] || '';
           const imgMatch = block.match(/<img[^>]+src="([^">]+)"/);
-          if (/ps5|14\.2|14\.1|switch\s?2|23\.5|kaihen|ns2jb|gta/i.test(title)) {
+          if (/ps5|14\.|13\.|switch\s?2|23\.|kaihen|ns2jb|gta|jailbreak|exploit|hen/i.test(title)) {
             const id = 'rss_' + link;
             if (!seenIds.has(id)) {
-              const isSw2 = /switch\s?2|23\.5|kaihen|ns2jb/i.test(title);
+              const isSw2 = /switch|23\.|kaihen|ns2jb|atmosphere/i.test(title);
               freshItems.push({
                 id,
                 tag: isSw2 ? 'Switch 2' : 'PS5',
@@ -95,8 +101,12 @@ async function run() {
     }
   }
 
+  // Всегда обновляем время последней проверки, даже если новых релизов нет
+  feed.updatedAt = new Date().toISOString();
+
   if (freshItems.length === 0) {
-    console.log('Новых постов нет.');
+    console.log('Новых постов нет, обновляем только время проверки.');
+    fs.writeFileSync('feed.json', JSON.stringify(feed, null, 2));
     return;
   }
 
@@ -122,8 +132,8 @@ async function run() {
           { text: '🔗 Открыть новость', url: freshItems[0].url }
         ]];
 
-    const extraCount = freshItems.length > 1 ? `\n\n➕ И ещё обновлений: ${freshItems.length - 1}` : '';
-    const messageText = `🎮 <b>${freshItems[0].source}</b> [${freshItems[0].tag}]\n\n${freshItems[0].textRu}${extraCount}`;
+    const extraCount = freshItems.length > 1 ? '\n\n➕ И ещё обновлений: ' + (freshItems.length - 1) : '';
+    const messageText = '🎮 <b>' + freshItems[0].source + '</b> [' + freshItems[0].tag + ']\n\n' + freshItems[0].textRu + extraCount;
 
     const tgRes = await fetch(URL_TG + token + '/sendMessage', {
       method: 'POST',
@@ -139,8 +149,7 @@ async function run() {
     console.log('Статус Telegram:', tgRes.status);
   }
 
-  feed.updatedAt = new Date().toISOString();
-  feed.posts = [...freshItems, ...(feed.posts || [])].slice(0, 50);
+  feed.posts = [...freshItems, ...(feed.posts || [])].slice(0, 60);
   fs.writeFileSync('feed.json', JSON.stringify(feed, null, 2));
   console.log('Добавлено постов:', freshItems.length);
 }
